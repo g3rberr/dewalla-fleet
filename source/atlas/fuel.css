@@ -1,0 +1,233 @@
+/* Tactile account card shared by Overview and Fuel. */
+html.atlas button.fu-card{
+  appearance:none;display:block;position:relative;width:100%;min-height:202px;aspect-ratio:1.75;
+  max-width:100%;border:0;background:transparent;padding:0;cursor:pointer;
+  border-radius:21px;perspective:1150px;isolation:isolate;text-align:left;
+  color:#fff9f3;font:inherit;line-height:1.3;-webkit-tap-highlight-color:transparent;
+  font-variant-numeric:tabular-nums;container-type:inline-size
+}
+.fu-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fu-card:before,.fu-card:after{
+  content:"";position:absolute;inset:30px 11px 4px;border-radius:20px;
+  background:linear-gradient(112deg,#302e30,#6e6862 43%,#4a4543);
+  z-index:-1;box-shadow:inset 0 -1px 1px #ffffff38,0 8px 18px -8px #0005
+}
+.fu-card:after{inset:44px 22px 0;background:linear-gradient(112deg,#201f1e,#484440,#2e2c2b);z-index:-2}
+.fu-card .fu-plastic{
+  position:absolute;inset:0 0 9px;display:block;transform-style:preserve-3d;
+  transition:transform .64s cubic-bezier(.2,.72,.24,1);border-radius:19px
+}
+.fu-card[aria-pressed=true] .fu-plastic{transform:rotateY(180deg)}
+.fu-card .fu-face{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;
+  align-items:stretch;box-sizing:border-box;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  color:#fffaf6;isolation:isolate;border-radius:inherit;padding:clamp(17px,6cqi,31px);
+  background:
+    repeating-linear-gradient(124deg,#ffffff06 0 1px,transparent 1px 3px),
+    radial-gradient(ellipse at 115% 75%,#c88a7352,transparent 58%),
+    linear-gradient(118deg,#494747 0%,#2d2b2c 24%,#201f20 54%,#433d3c 100%);
+  box-shadow:inset 0 1px 1px #ffffff49,inset 0 0 0 1px #ffffff24,0 4px 12px #0003
+}
+.fu-card .fu-front{transform:rotateY(0)}
+.fu-card .fu-reverse{
+  transform:rotateY(180deg);padding-block:14px;
+  background:linear-gradient(130deg,#474545,#211f1e 55%,#332e2d);font-size:.875rem
+}
+.fu-card .fu-reverse .fu-row:last-child{font-size:.8rem;color:#ddd5d1}
+.fu-track{display:block;height:19%;margin-inline:-40px;background:linear-gradient(125deg,#0d0c0c,#171719,#090909)}
+.fu-card .fu-front:before{
+  content:"";position:absolute;inset:0;background:linear-gradient(113deg,transparent 30%,#fff2 53%,transparent 76%);
+  transform:translateX(-100%);transition:transform .75s ease;z-index:-1
+}
+.fu-etch{width:100%;height:100%;position:absolute;inset:0;z-index:-2;color:#f8dfcf44;pointer-events:none}
+.fu-row,.fu-contact,.fu-brand,.fu-head,.fu-meta,.fu-controls,.fu-actions,.fu-history{
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.fu-brand{gap:9px;letter-spacing:-.045em;font:bold 1.24rem/1 "Manrope",sans-serif;font-weight:800;color:#fff}
+.fu-brand svg{width:32px;height:32px;filter:drop-shadow(0 1px 1px #1e080421)}
+.fu-contact{gap:6px;color:#e8dfd7}
+.fu-chip{
+  width:40px;height:auto;color:#726450c7;border-radius:7px;box-shadow:inset 0 0 0 1px #30180642,0 1px 1px #ffffff68;
+  background:linear-gradient(115deg,#ab9a83,#edddbd 16%,#c5b9a2 46%,#fcebd3 67%,#b1a08a)
+}
+.fu-card .fu-val{display:grid;gap:3px;white-space:nowrap;position:relative}
+.fu-val>span{font-size:.875rem;color:#ece3dd}
+.fu-val b{
+  font:700 clamp(1.48rem,8.35cqi,2.25rem)/1.22 "Manrope",sans-serif;
+  letter-spacing:-.05em;overflow:hidden;text-overflow:ellipsis
+}
+.fu-emboss{
+  color:#ddd6d1;letter-spacing:.18em;font:500 .875rem/1.1 PlexMono,monospace;
+  text-shadow:0 1px 1px #0009
+}
+.fu-card .fu-face>.fu-row:last-child{min-block-size:30px}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .fu-card[aria-pressed=false]:hover .fu-plastic{transform:rotateX(3deg) rotateY(-3deg) translateY(-2px)}
+ .fu-card[aria-pressed=true]:hover .fu-plastic{transform:rotateX(3deg) rotateY(177deg) translateY(-2px)}
+ .fu-card:hover .fu-front:before{transform:translateX(100%)}
+}
+.fu-page{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr);font-variant-numeric:tabular-nums}
+.fu-page :is(h2,h3,p){margin:0}
+.fu-page h2{font-size:1.25rem;line-height:1.28;letter-spacing:-.032em}
+.fu-page h3{font-size:.875rem;font-weight:600;line-height:1.4;padding-block:21px 6px;color:var(--muted)}
+.fu-page p{line-height:1.5;color:var(--muted);font-size:.94rem}
+.fu-page small{font-size:.85rem;line-height:1.42;color:var(--muted)}
+.fu-top{display:grid;grid-template-columns:minmax(315px,min(36%,435px)) minmax(0,1fr);gap:22px;align-items:start}
+.fu-page .fu-card{min-height:236px}
+.fu-quotas,.fu-connect,.fu-ledger{padding:clamp(16px,2vw,26px);min-width:0}
+.fu-quotas,.fu-connect{align-self:stretch}
+.fu-connect{display:flex;flex-flow:column;align-items:start;gap:16px;justify-content:center}
+.fu-meta{font-size:.86rem;color:var(--muted);flex-wrap:wrap;gap:10px}
+.fu-note{border-left:2px solid var(--accent);padding-inline-start:13px}
+.fu-head{flex-wrap:wrap}
+.fu-quota-title{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px}
+.fu-quota-title small{display:block;color:var(--muted);margin-top:4px}
+.fu-card-switcher{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px;margin-bottom:14px}
+.fu-card-option{
+  appearance:none;display:grid;gap:3px;min-width:0;padding:10px 12px;text-align:left;
+  color:var(--text);font:inherit;background:var(--raised);border:1px solid var(--line);
+  border-radius:13px;cursor:pointer;transition:background .16s ease,border-color .16s ease
+}
+.fu-card-option:hover,.fu-card-option:focus-visible{border-color:var(--accent)}
+.fu-card-option:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fu-card-option[aria-pressed=true]{
+  border-color:var(--accent);
+  background:color-mix(in srgb,var(--accent) 10%,var(--panel));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 48%,transparent)
+}
+.fu-card-option-title{font-weight:750;letter-spacing:.015em}
+.fu-card-option-meta,.fu-card-option-count{color:var(--muted);font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
+.fu-box,.fu-limit,.fu-history>span,.fu-bind,.fu-bind label,.fu-bind>div{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
+.fu-limitwrap{display:grid;gap:0;max-height:none;overflow:visible}
+.fu-limitwrap>p{padding-block:22px}
+.fu-limit{padding-block:12px 8px;gap:5px;font-size:.925rem}
+.fu-limit+.fu-limit{border-top:1px solid var(--line);margin-top:5px}
+.fu-limit .fu-head{color:var(--muted);line-height:1.35;gap:4px}
+.fu-limit .fu-head strong{color:var(--text);overflow-wrap:anywhere}
+.fu-rem{color:var(--text);font-weight:600}
+.fu-meter{width:100%;height:6px;background:var(--line);border-radius:99px;margin-block:4px;overflow:hidden}
+.fu-meter i{display:block;height:100%;border-radius:inherit;background:var(--accent);transform-origin:left center}
+.fu-card-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding-block:4px 14px}
+.fu-card-summary>div{display:grid;gap:3px;min-width:0}
+.fu-card-summary small{font-size:.78rem;color:var(--muted)}
+.fu-card-summary strong{font-size:.95rem;overflow-wrap:anywhere}
+.fu-card-activity{display:grid;gap:8px;border-top:1px solid var(--line);padding-block:12px}
+.fu-activity-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fu-activity-heading small{font-size:.78rem}
+.fu-card-activity-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--line) 72%,transparent)}
+.fu-card-activity-row>span{display:grid;gap:3px;min-width:0}
+.fu-card-activity-row>strong{flex:0 0 auto;text-align:right;font-size:.875rem}
+.fu-card-activity-row small{font-size:.78rem}
+.fu-controls{justify-content:flex-end;flex-wrap:wrap;margin-bottom:16px}
+.fu-controls h2{margin-right:auto}
+.fu-controls input{min-width:120px;max-width:100%;width:min(235px,100%);font:inherit}
+.fu-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:18px 0;border-block:1px solid var(--line)}
+.fu-summary>div{display:grid;gap:4px;overflow-wrap:anywhere}
+.fu-summary strong,.fu-stub strong{font:700 clamp(1.12rem,1.8vw,1.55rem)/1.25 "Manrope",sans-serif;letter-spacing:-.035em;color:var(--text)}
+.fu-page .fu-purchase{
+  cursor:pointer;color:var(--text);background:transparent;
+  border:0;border-bottom:1px solid var(--line);font:inherit;text-align:left;
+  display:grid;grid-template-columns:auto minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) minmax(90px,1fr);
+  width:100%;align-items:center;gap:15px;padding:15px 8px;transition:background .18s ease
+}
+.fu-purchase:last-child{border-bottom:0}
+.fu-purchase span{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.fu-purchase span:last-child{text-align:right}
+.fu-purchase b{font-weight:600}
+.fu-purchase .fu-pump{width:40px;height:40px;border-radius:13px;background:color-mix(in srgb,var(--accent) 11%,transparent);color:var(--accent);place-items:center}
+.fu-purchase:hover,.fu-purchase:focus-visible{background:var(--raised);border-radius:12px}
+.fu-hint{font-size:.87rem;color:var(--muted)}
+.fu-results>button[data-fu=more]{display:flex;margin:14px auto 0}
+.fu-results .fu-nothing{padding:24px 0 6px;text-align:center}
+.fu-page .fu-modal{
+  background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:22px;
+  box-shadow:0 18px 84px #0005;max-width:min(100vw - 24px,485px);width:100%;
+  max-height:calc(100dvh - 28px);overflow:auto;padding:clamp(16px,3vw,26px);
+  margin:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+.fu-modal:not([open]){display:none}
+.fu-modal[open]{display:grid;gap:16px}
+.fu-modal::backdrop{background:#100d0b99;backdrop-filter:blur(4px)}
+.fu-modal .fu-stub{
+  display:grid;gap:4px;justify-items:center;border-radius:16px;
+  padding:22px;background:linear-gradient(135deg,#3b3837,#272424 50%,#493937);
+  color:#fff9f4
+}
+.fu-modal .fu-stub strong{font-size:2rem;color:inherit;margin-top:8px}
+.fu-modal .fu-stub>span:not(.fu-brand){font-size:.875rem;color:#e6dcd5}
+.fu-modal dl,.fu-modal dd{margin:0}
+.fu-modal dl>div{display:flex;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line);padding-block:10px}
+.fu-modal dt{color:var(--muted)}
+.fu-modal dd{overflow-wrap:anywhere;text-align:right;font-weight:600}
+.fu-page .fu-actions{flex-wrap:wrap;justify-content:flex-start;gap:8px}
+.fu-bind{gap:16px}
+.fu-bind .fu-alert{color:var(--warn)}
+.fu-bind .fu-alert:empty{display:none}
+.fu-history{border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:900px){
+ .fu-top{gap:14px}
+ .fu-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fu-card-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fu-page .fu-purchase{grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr) minmax(84px,1fr)}
+ .fu-purchase .fu-hint{display:none}
+ .fu-controls h2{width:100%}
+ .fu-controls .a-field{flex:1}
+}
+@media(max-width:760px){
+ .fu-top{grid-template-columns:minmax(0,1fr)}
+ .fu-page .fu-card{min-height:202px;max-width:435px;justify-self:center}
+ .fu-page .fu-purchase{gap:11px;padding-inline:0}
+ .fu-controls{align-items:stretch}
+ .fu-controls>*{max-width:100%}
+}
+@media(max-width:570px){
+ .fu-page .fu-purchase{grid-template-columns:minmax(0,1.4fr) minmax(90px,1fr);padding-block:13px}
+ .fu-purchase .fu-pump{display:none}
+ .fu-purchase span:nth-child(3){display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.85rem}
+ .fu-purchase span:nth-child(5){grid-area:1/2}
+ .fu-purchase .fu-hint{display:block;font-size:.8rem;text-align:right}
+ .fu-page .fu-controls>*{flex-basis:100%}
+ .fu-history{align-items:start;gap:5px;flex-direction:column}
+ .fu-card-switcher{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .fu-card-activity-row{flex-direction:column;gap:4px}
+ .fu-card-activity-row>strong{text-align:left}
+ .fu-modal dl>div{font-size:.92rem;gap:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .fu-modal[open]{animation:fu-open .24s cubic-bezier(.21,.63,.31,1)}
+ .fu-modal[open]::backdrop{animation:fu-backdrop .19s ease-out}
+ .fu-meter i{animation:fu-fill .58s cubic-bezier(.2,.77,.33,1) both}
+}
+@media(prefers-reduced-motion:reduce){
+ .fu-card .fu-plastic,.fu-card .fu-front:before,.fu-page .fu-purchase,.fu-card-option{transition:none}
+}
+@keyframes fu-open{from{transform:translateY(4px)}to{transform:none}}
+@keyframes fu-backdrop{from{opacity:.72}to{opacity:1}}
+@keyframes fu-fill{from{transform:scaleX(0)}to{transform:none}}
+.fu-limit details{font-size:.875rem}
+.fu-limit summary{cursor:pointer;color:var(--muted);padding-block:5px}
+.fu-limit details>div{display:flex;flex-wrap:wrap;gap:7px 20px}
+
+
+/* Keep report filters apart from the current account snapshot. */
+.fu-card .fu-snapshot{color:#ece3dd;font-size:.69rem;line-height:1.25;white-space:normal;max-width:95%}
+.fu-scope{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;color:var(--muted);font-size:.86rem;margin:0 0 12px}
+.fu-page button.fu-card-activity-row{
+  text-align:left;width:100%;font:inherit;color:var(--text);background:none;border:0;
+  border-top:1px solid var(--line);padding-inline:4px;cursor:pointer
+}
+.fu-page button.fu-card-activity-row:hover{background:var(--raised);border-radius:8px}
+.fu-page button.fu-card-activity-row:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fu-link-history{font-size:.86rem;padding-block:8px;color:var(--muted)}
+.fu-link-history summary{cursor:pointer;color:var(--text)}
+.fu-link-history ul{margin:8px 0;padding-inline-start:17px}
+
+/* Receipt facts read before interpretation; the verification button leads to
+   a station, never a private vehicle route. Keep the dark LUKOIL visual system. */
+.fu-modal .fu-stub .fu-stub-stamp{margin-top:7px;color:#fff7ee;font-variant-numeric:tabular-nums}
+.fu-modal .fu-receipt-proof{padding:14px 16px;border:1px solid var(--line);border-radius:15px;background:var(--raised)}
+.fu-modal .fu-receipt-proof h3{margin:0 0 4px;font-size:1rem}
+.fu-modal .fu-receipt-proof .a-btn{margin-top:12px}
+.fu-modal .fu-receipt-proof dl>div:last-child,.fu-modal .fu-receipt-context dl>div:last-child{border-bottom:0}
+.fu-modal .fu-fiscal>summary{cursor:pointer;font-weight:600;padding:8px 0}
+.fu-modal .fu-actions:empty{display:none}

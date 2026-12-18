@@ -1,0 +1,73 @@
+<style>
+#fleet-month{--mark:color-mix(in srgb,var(--hot) 12%,transparent);--axis:color-mix(in srgb,var(--dim) 18%,transparent);--bar:color-mix(in srgb,var(--dim) 68%,var(--soft));font-variant-numeric:tabular-nums}
+#fleet-month .fm-head,#fleet-month .fm-line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#fleet-month .fm-head h3{line-height:1.25}
+#fleet-month #fm-status{font-size:12px;margin:6px 0 11px}
+#fleet-month #fm-refresh{min-height:34px;padding:7px 10px}
+#fleet-month button:focus-visible,#fleet-month summary:focus-visible{outline:2px solid var(--hot);outline-offset:1px}
+#fleet-month button{touch-action:manipulation;letter-spacing:inherit}
+#fleet-month .fm-picker{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--soft);overflow-x:auto;scrollbar-width:thin}
+#fleet-month .fm-picker button{flex:1 0 auto;font-size:12px;font-weight:600;white-space:nowrap;min-height:33px;padding:6px 9px;border-radius:9px;color:var(--dim);border-color:transparent;background:none}
+#fleet-month .fm-picker button[aria-pressed=true]{color:var(--ink);background:var(--p);border-color:var(--border);box-shadow:0 2px 6px #0000000c}
+#fleet-month .fm-picker button:hover{color:var(--ink)}
+#fleet-month .fm-values{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:13px 0 11px}
+#fleet-month .fm-values button{display:grid;justify-content:start;text-align:left;gap:3px;font-size:11.5px;font-weight:500;line-height:1.35;color:var(--dim);background:transparent;padding:9px 5px 9px 8px;border-color:transparent;overflow:hidden}
+#fleet-month .fm-values button:hover{border-color:var(--border)}
+#fleet-month .fm-values button[aria-pressed=true]{background:var(--mark);color:var(--hot)}
+#fleet-month .fm-values strong{font-size:clamp(16px,4.7vw,20px);font-weight:620;letter-spacing:-.05em;line-height:1.15;white-space:nowrap;color:var(--ink)}
+#fleet-month .fm-values button[aria-pressed=true] strong{color:inherit}
+#fleet-month .fm-line{color:var(--dim);font-size:11.5px}
+#fleet-month .fm-chart{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));height:106px;position:relative;touch-action:pan-y;user-select:none;background:linear-gradient(to top,var(--axis) 1px,transparent 1px) bottom/100% 50%;border-top:1px solid var(--axis);margin:7px 0}
+#fleet-month .fm-chart button{display:flex;align-items:stretch;min-width:0;border:0;padding:0 1.5px;border-radius:4px;position:relative;background:transparent;touch-action:pan-y}
+#fleet-month .fm-chart button:hover,#fleet-month .fm-chart button[aria-pressed=true]{background:var(--mark)}
+#fleet-month .fm-chart i{display:block;width:100%;height:100%;transform-origin:bottom;transition:transform .32s cubic-bezier(.19,.7,.25,1),background-color .15s;border-radius:3px 3px 1px 1px;background:var(--bar);pointer-events:none}
+#fleet-month .fm-chart button[data-kind=empty] i{background:repeating-linear-gradient(130deg,var(--dim) 0 1px,transparent 1px 3px)}
+#fleet-month .fm-chart button[data-kind=partial] i{background:repeating-linear-gradient(130deg,var(--bar) 0 3px,transparent 3px 5px)}
+#fleet-month .fm-chart button[aria-pressed=true] i,#fleet-month .fm-chart button:hover i{background:var(--hot)}
+#fleet-month .fm-chart button:focus-visible{outline-offset:0}
+#fleet-month .fm-day{padding:10px 12px 12px;background:var(--soft);border-radius:14px;margin:13px 0 3px}
+#fleet-month .fm-day .fm-line strong{font-size:14px;font-weight:620;color:var(--ink)}
+#fleet-month .fm-day .fm-line button{font-size:21px;font-weight:400;line-height:1;width:32px;height:32px;padding:0;background:var(--p)}
+#fleet-month .fm-day .fm-line button:disabled{opacity:.35;cursor:default}
+#fleet-month .fm-daily{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;text-align:center;margin:10px 0 0}
+#fleet-month .fm-daily span{font-size:11px;color:var(--dim)}
+#fleet-month .fm-daily strong{display:block;font-size:14px;font-weight:610;line-height:1.4;color:var(--ink);margin-top:2px}
+#fleet-month .fm-day details{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}
+#fleet-month .fm-day summary{font-size:12px}
+#fleet-month .fm-day summary b{font-weight:600;float:right;color:var(--ink)}
+#fleet-month #fm-events{max-height:215px;overflow:auto;scrollbar-width:thin}
+#fleet-month .fm-item{display:grid;grid-template-columns:auto 1fr auto;gap:6px;font-size:12px;line-height:1.4;padding:8px 0;border-bottom:1px solid var(--border)}
+#fleet-month .fm-item span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+#fleet-month .fm-item span:last-child{color:var(--ink)}
+#fleet-month #fm-note{font-size:11.5px;margin:8px 0 0;line-height:1.45}
+@media(max-width:350px){#fleet-month .fm-values button{padding-left:4px;font-size:11px}#fleet-month .fm-item{font-size:11px}#fleet-month .fm-chart button{padding:0 1px}}
+@media(prefers-reduced-motion:reduce){#fleet-month .fm-chart i{transition:none}}
+#sources #fleet-month button.fm-item{width:100%;display:grid;background:none;border:0;border-bottom:1px solid var(--hair);border-radius:0;font:inherit;font-size:13px;font-weight:500;line-height:1.55;padding:9px 3px;text-align:left;gap:4px;color:var(--ink)}
+#sources #fleet-month button.fm-item span:last-child:after{content:' ›';color:var(--hot);font-size:15px}
+#sources #fleet-month button.fm-item:hover{background:var(--softmark)}
+@media(max-width:370px){#sources #fleet-month button.fm-item{font-size:12px}}
+</style>
+<section id="fleet-month" aria-labelledby="fm-title">
+ <div class="fm-head"><h3 id="fm-title"><span class="dot" id="fm-ind"></span>Парк за 30 дней</h3><button type="button" id="fm-refresh">Обновить</button></div>
+ <p id="fm-status" role="status">Загружаем отчёт GPS…</p>
+ <div id="fm-body" hidden>
+  <div class="fm-picker" id="fm-vehicles" role="group" aria-label="Выбор машины"></div>
+  <div class="fm-values" role="group" aria-label="Показатель на графике и итоги за 30 дней">
+   <button id="fm-km" type="button" aria-pressed="true"><span>Пробег, км</span><strong id="fm-kt">—</strong></button>
+   <button id="fm-engine" type="button" aria-pressed="false"><span>Моточасы</span><strong id="fm-et">—</strong></button>
+   <button id="fm-idle" type="button" aria-pressed="false"><span>Холостой ход</span><strong id="fm-it">—</strong></button>
+  </div>
+  <div class="fm-line"><span id="fm-metric"></span><span id="fm-max"></span></div>
+  <div class="fm-chart" id="fm-bars" role="group" aria-label="Значения по дням. Стрелками выберите дату."></div>
+  <div class="fm-line" aria-hidden="true"><span id="fm-first"></span><span id="fm-middle"></span><span id="fm-last"></span></div>
+  <div class="fm-day">
+   <div class="fm-line"><button type="button" id="fm-back" aria-label="Предыдущий день">‹</button><strong id="fm-date" aria-live="polite"></strong><button type="button" id="fm-next" aria-label="Следующий день">›</button></div>
+   <div class="fm-daily"><span>Пробег<strong id="fm-kd"></strong></span><span>Моточасы<strong id="fm-ed"></strong></span><span>Холостой ход<strong id="fm-id"></strong></span></div>
+   <p id="fm-outside" hidden>Дата за пределами отчёта. Можно отдельно запросить маршрут GPS.</p>
+   <button id="fm-open-track" type="button" class="sl-flat">Открыть маршрут за день</button>
+   <div id="fm-breakdown" class="am-breakdown" hidden></div>
+   <details id="fm-list" open><summary><b id="fm-count"></b>Поездки на карте</summary><div id="fm-events"></div></details>
+  </div>
+  <p id="fm-note"></p>
+ </div>
+</section>

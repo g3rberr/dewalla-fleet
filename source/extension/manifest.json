@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Dewalla Fleet · Отчёт LUKOIL",
+  "description": "Переносит таблицу операций из открытого отчёта кабинета в вашу вкладку Dewalla Fleet.",
+  "version": "1.1.0",
+  "minimum_chrome_version": "116",
+  "permissions": ["alarms", "storage"],
+  "host_permissions": [
+    "https://dewalla-fleet-view-61894.nanazon137.chatgpt.site/*",
+    "http://127.0.0.1/*",
+    "https://cabinet.lukoil.az/*"
+  ],
+  "background": {"service_worker": "bridge.js"},
+  "content_scripts": [
+    {
+      "matches": ["https://cabinet.lukoil.az/lk/lk_pages/reports/cards_transactions*"],
+      "js": ["table.js", "button.js"],
+      "all_frames": true,
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://dewalla-fleet-view-61894.nanazon137.chatgpt.site/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": ["receive.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

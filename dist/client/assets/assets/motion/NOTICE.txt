@@ -1,0 +1,6 @@
+Картографическая подложка Баку и Апшерона
+© OpenStreetMap contributors. https://www.openstreetmap.org/copyright
+Исходные данные Azerbaijan (Geofabrik) https://download.geofabrik.de/asia/azerbaijan.html
+Файл baku.dwr содержит производную базу дорог и водоёмов и распространяется на условиях Open Database License (ODbL) v1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Линии упрощены. Граница воды к юго-западу от Баку за пределами городской зоны приблизительная. Карта служит для обзора и не предназначена для навигации.
+Двоичный формат (little endian): код слоя uint8, число узлов uint16, пары x и y uint16. Вода, местные дороги, третичные, вторичные, основные и магистрали имеют коды от 0 до 5. Проекция Web Mercator, начало (40.89 N, 49.3 E), 50 000 единиц на градус по экватору, ось y направлена на юг.

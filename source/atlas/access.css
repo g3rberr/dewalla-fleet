@@ -1,0 +1,126 @@
+/* Password access. Keep the UI responsive while the short brand reveal plays. */
+html.atlas.auth-moving body{visibility:hidden!important}
+html.atlas[data-page=login] #fleet-export{display:none!important}
+.auth-screen{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:clamp(16px,5vw,64px);background:var(--bg)}
+.auth-card{isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(948px,100%);min-height:508px;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:29px;overflow:hidden;box-shadow:0 40px 90px -50px #10090063}
+.auth-hero{position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,#ff7864 5%,transparent),transparent 65%),var(--inset);border-right:1px solid var(--line)}
+.auth-sign{display:grid;justify-items:center;align-content:center;gap:21px;line-height:1;text-align:center;user-select:none;pointer-events:none}
+.auth-sign img{display:block;width:clamp(92px,10.5vw,114px);height:auto;filter:drop-shadow(0 6px 18px #ee000015)}
+.auth-brand{display:flex;align-items:baseline;color:var(--text);font:800 clamp(1.86rem,3vw,2.4rem)/1.16 Manrope,Plex,sans-serif;letter-spacing:-.066em}
+.auth-brand span{color:var(--muted);font-weight:495;margin-left:.23em}
+/* Each lane and its moving light share the same viewport, even on a short
+   mobile header. Only small light sprites travel along the rasterized roads. */
+.auth-landscape,.auth-lane,.auth-road{position:absolute;inset:0;pointer-events:none}
+.auth-landscape{z-index:-1}
+.auth-lane{color:var(--accent)}
+.auth-road{width:100%;height:100%;color:var(--text);overflow:visible}
+.auth-road path{vector-effect:non-scaling-stroke}
+.auth-terrain{opacity:.13}
+.auth-route,.auth-stops{color:var(--accent);opacity:.62}
+.auth-stops{fill:var(--inset)}
+.auth-running .auth-stops{display:none}
+.auth-lane>i{display:none;position:absolute;left:0;top:0;pointer-events:none}
+.auth-running .auth-lane>i{display:block}
+.auth-beacon{margin:-4px 0 0 -4px;width:8px;height:8px;border-radius:50%;background:#ffdfca;border:1.75px solid currentColor;box-shadow:0 0 7px #ff725e99,0 0 16px #ff725e4d}
+.auth-beacon::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:1px solid currentColor;opacity:.38}
+.auth-ray{width:14px;height:2px;margin-top:-1px;transform-origin:left center;background:linear-gradient(90deg,transparent,currentColor);opacity:.54}
+.auth-ray+.auth-ray{background:linear-gradient(90deg,color-mix(in srgb,currentColor 54%,transparent),currentColor);opacity:1;box-shadow:0 0 7px #ff806438}
+.auth-emblem{position:relative;isolation:isolate}
+.auth-emblem::before{content:'';position:absolute;inset:-58%;border-radius:50%;z-index:-1;background:radial-gradient(closest-side,#ef261913,transparent)}
+html.light .auth-terrain{opacity:.11}
+html.light .auth-route,html.light .auth-stops{opacity:.52}
+html.light .auth-beacon{background:#fffaf6;box-shadow:0 0 7px #ed492f70,0 0 14px #ed492f28}
+#atlas .auth-motion-toggle:not([hidden]){position:absolute;display:grid;place-items:center;bottom:15px;left:15px;width:36px;height:36px;color:var(--muted);border-radius:50%;border:1px solid var(--line);background:var(--inset);transition:color .18s,background-color .18s}
+#atlas .auth-motion-toggle:hover{color:var(--text);background:var(--raised)}
+@media(prefers-reduced-motion:no-preference){
+ .auth-hero .auth-sign,.auth-landscape{transition:transform .65s cubic-bezier(.16,.76,.23,1)}
+ .auth-lane{animation:auth-current 9s ease-in-out infinite alternate}
+ .auth-lane+.auth-lane{animation-duration:12s;animation-direction:alternate-reverse}
+ .auth-emblem{animation:auth-float 6.4s ease-in-out infinite}
+ .auth-emblem::before{animation:auth-glow 6.4s ease-in-out infinite}
+ .auth-beacon::before{animation:auth-ping 2.45s ease-out infinite}
+ .auth-lane+.auth-lane .auth-beacon::before{animation-delay:-1.19s}
+ .auth-hero[data-paused=true] :is(.auth-lane,.auth-emblem){animation-play-state:paused}
+ .auth-hero[data-paused=true] :is(.auth-emblem,.auth-beacon)::before{animation-play-state:paused}
+}
+@keyframes auth-current{from{transform:translate3d(-1.35%,-1.7%,0)}to{transform:translate3d(1.35%,1.7%,0)}}
+@keyframes auth-ping{0%{opacity:.55;transform:scale(.5)}70%,100%{opacity:0;transform:scale(1.65)}}
+@keyframes auth-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.5%)}}
+@keyframes auth-glow{0%,100%{opacity:.33;transform:scale(.82)}50%{opacity:1;transform:scale(1.12)}}
+#atlas .auth-theme{position:absolute;right:21px;top:21px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;color:var(--muted)}
+#atlas .auth-theme:hover{color:var(--text);background:var(--raised)}
+.auth-form{align-self:center;display:grid;gap:21px;padding:70px clamp(36px,4.2vw,58px) 57px}
+#atlas #auth-title{font-size:clamp(1.7rem,2.4vw,2.05rem);font-weight:750;margin:0 0 7px;letter-spacing:-.052em}
+.auth-group{display:grid;gap:8px}
+.auth-group label{font-size:.95rem;font-weight:550;letter-spacing:-.018em}
+.auth-entry{position:relative;display:flex;align-items:center;border-radius:14px;min-height:52px;background:var(--inset);border:1px solid var(--line);color:var(--muted);transition:border-color .15s,box-shadow .15s}
+.auth-entry>svg{margin-left:15px}
+.auth-entry:focus-within{color:var(--accent);border-color:var(--accent);box-shadow:0 0 0 3px var(--wash)}
+#atlas .auth-entry input{min-width:0;width:100%;flex:1;color:var(--text);font-size:1rem;background:none;border:0;outline:0;padding:14px 12px;border-radius:inherit}
+#atlas .auth-entry input::placeholder{color:var(--muted);opacity:.85}
+#atlas .auth-entry input:-webkit-autofill{-webkit-text-fill-color:var(--text);-webkit-box-shadow:0 0 0 60px var(--inset) inset}
+.auth-entry input::-ms-reveal{display:none}
+#atlas .auth-eye{min-width:44px;min-height:44px;position:relative;display:grid;place-items:center;border-radius:10px;margin-right:3px;color:var(--muted)}
+#atlas .auth-eye:is(:hover,[aria-pressed=true]){color:var(--text)}
+.auth-eye[aria-pressed=true]::after{content:'';position:absolute;width:20px;border-top:1.75px solid currentColor;transform:rotate(-45deg)}
+#auth-message{color:var(--accent);font-size:.93rem;line-height:1.42}
+#auth-message:empty{display:none}
+#atlas .auth-send{padding:14px 20px;min-height:51px;font-size:1.05rem;font-weight:650;letter-spacing:-.02em;color:var(--bg);border-radius:14px;background:var(--accent);margin-top:4px}
+#atlas .auth-send:hover:not(:disabled){background:color-mix(in srgb,var(--accent) 87%,var(--text))}
+#atlas .auth-send:disabled{opacity:.8}
+html.atlas .auth-out{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:39px;height:39px;border-radius:12px;color:var(--muted)}
+html.atlas .auth-out:hover{color:var(--accent)}
+html.atlas .auth-out.auth-top{border-radius:50%}
+.auth-out.auth-top span,.auth-out.auth-dr span{display:none}
+html.atlas .auth-out.auth-dr{color:var(--muted);margin-left:0;min-width:38px;min-height:42px}
+html.atlas .auth-more{border-top:1px solid var(--line);margin-top:5px;border-radius:0 0 10px 10px}
+@media(min-width:1211px) and (max-width:1310px){.a-actions:has(.auth-top) .a-download span{display:none}}
+@media(max-width:899px){html.atlas .auth-out.auth-top{display:none}}
+#atlas .auth-send:active:not(:disabled){transform:translateY(1px)}
+#atlas .auth-form{min-width:0}
+#atlas .auth-entry:has([aria-invalid=true]){border-color:var(--accent)}
+@media(max-width:760px){
+ .auth-screen{padding:16px}
+ .auth-card{width:min(440px,100%);grid-template-columns:minmax(0,1fr);min-height:0;border-radius:24px}
+ .auth-hero{height:clamp(162px,26svh,204px);border-right:0;border-bottom:1px solid var(--line)}
+ .auth-sign{gap:11px}
+ .auth-sign img{width:clamp(62px,10.2svh,80px)}
+ .auth-brand{font-size:1.55rem}
+ .auth-lane{width:110%;height:121%;inset:-10% -5% auto auto;opacity:.92}
+ #atlas .auth-motion-toggle:not([hidden]){bottom:9px;left:9px;width:33px;height:33px}
+ .auth-stops{display:none}
+ .auth-beacon{width:7px;height:7px;margin:-3.5px 0 0 -3.5px}
+ .auth-form{padding:clamp(20px,5vw,32px);gap:17px}
+ #atlas .auth-theme{right:12px;top:12px;background:var(--inset)}
+ #atlas #auth-title{font-size:1.58rem;margin-bottom:1px}
+}
+@media(max-width:385px){
+ .dr-head:has(.auth-dr){gap:2px}
+ .dr-head:has(.auth-dr) .dr-brand span{display:none}
+ .auth-screen{padding:10px}
+ .auth-form{padding:19px}
+}
+@media(max-height:550px){
+ .auth-screen{padding-block:10px}
+ .auth-card{min-height:0}
+ .auth-form{gap:12px;padding-block:38px 24px}
+}
+@media(max-width:760px) and (max-height:550px){
+ .auth-hero{height:76px}
+ .auth-lane{opacity:.62}
+ .auth-sign{z-index:1;display:flex;align-items:center;gap:7px}
+ .auth-sign img{width:39px}
+ .auth-brand{font-size:1.32rem}
+ .auth-form{padding-block:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .auth-sign img{animation:auth-mark .54s cubic-bezier(.18,.82,.22,1) var(--auth-elapsed,0ms) both}
+ .auth-brand{animation:auth-name .58s cubic-bezier(.18,.82,.22,1) calc(70ms + var(--auth-elapsed,0ms)) both}
+ .auth-form{animation:auth-form-in .32s ease-out}
+ .auth-route path{stroke-dasharray:1;animation:auth-trace .74s cubic-bezier(.22,.7,.27,1) both}
+ .auth-stops{animation:auth-form-in .33s ease-out .24s backwards}
+}
+@keyframes auth-mark{from{opacity:0;transform:translateY(9px) scale(.86)}to{opacity:1;transform:none}}
+@keyframes auth-name{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes auth-trace{from{stroke-dashoffset:1;opacity:.1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes auth-form-in{from{opacity:.36}}

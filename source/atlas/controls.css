@@ -1,0 +1,61 @@
+/* One anchored surface for date ranges, lists and the compact navigation. */
+html.atlas .a-pop {margin:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;animation:a-drop .15s ease-out}
+html.atlas .a-pop.a-more{width:max-content}
+html.atlas .a-pop.a-choice{display:flex;flex-direction:column}
+html.atlas .a-choice input{flex:none}
+html.atlas .a-choice [role=listbox]{min-height:0;max-height:min(350px,58dvh);overscroll-behavior:contain;scrollbar-width:thin;overflow-y:auto;overflow-x:hidden}
+html.atlas .a-choice button span{min-width:0;overflow-wrap:anywhere;white-space:normal}
+html.atlas .a-choice button svg{flex:none}
+html.atlas .a-choice small{display:block;color:var(--muted);padding:12px}
+html.atlas .a-pop :focus-visible{outline-offset:-3px}
+html.atlas .a-calendar .a-calfoot{position:sticky;bottom:-1px;background:var(--panel);z-index:1;padding-block:10px}
+html.atlas .a-pop.a-calendar{padding-bottom:0;scroll-padding-bottom:72px}
+html.atlas .a-calendar .a-calfoot small{min-width:0;line-height:1.28}
+html.atlas .a-calendar .a-calfoot button{flex:none}
+html.atlas .a-calendar .a-cal-note{line-height:1.3}
+@media(max-height:700px),(max-width:390px){
+ html.atlas .a-pop.a-calendar{padding:10px 10px 0}
+ html.atlas .a-days button{min-height:34px}
+ html.atlas .a-caltop{margin:5px 0 0}
+ html.atlas .a-calendar .a-calfoot{padding-block:7px}
+}
+@media(min-width:355px) and (max-width:620px){
+ html.atlas .a-filters .a-period{min-width:0;flex:1.3;white-space:normal;line-height:1.18}
+ html.atlas .a-filters .a-period svg{flex:none}
+}
+@media(max-height:350px){html.atlas .a-calendar .a-calfoot{position:static}}
+@media(pointer:coarse){html.atlas .a-choice input{font-size:16px}}
+@keyframes a-drop{from{opacity:0;transform:scale(.986)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.atlas .a-pop{animation:none}}
+
+html.atlas .a-quick-scope{display:flex;gap:8px 20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:0 0 3px}
+html.atlas .a-scope-date{color:var(--muted);font-size:.83rem}
+html.atlas .a-scope-date b{color:var(--fg,var(--text));font-weight:630}
+html.atlas .a-quick-periods{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+html.atlas .a-quick-periods button{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 9px;white-space:nowrap;font:inherit;font-size:.76rem;color:var(--muted)}
+html.atlas .a-quick-periods button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+@media(max-width:620px){html.atlas .a-quick-periods{width:100%}}
+
+/* Work-time classifications must show their basis even before opening a receipt. */
+html.atlas .a-policy-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:-8px 0 18px;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+html.atlas .a-policy-row>div{display:grid;gap:2px;flex:1 1 240px}
+html.atlas .a-policy-row span,.a-policy-dialog small,.a-policy-dialog p,.a-policy-dialog li{color:var(--muted);font-size:.86rem}
+html.atlas .a-policy-row .a-btn{min-height:34px;font-size:.83rem}
+html.atlas .a-policy-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,3vw,26px);width:min(530px,calc(100vw - 26px));box-sizing:border-box;max-height:calc(100dvh - 28px);overflow:auto}
+html.atlas .a-policy-dialog::backdrop{background:#10100fc2}
+html.atlas .a-policy-dialog *{box-sizing:border-box}
+html.atlas .a-policy-dialog h2{margin:3px 0;font-size:1.4rem}
+html.atlas .a-policy-top,.a-policy-actions,.a-policy-presets{display:flex;gap:8px;justify-content:space-between;align-items:center}
+html.atlas .a-policy-dialog details{background:var(--inset);padding:9px 12px;border-radius:9px;margin:.8rem 0}
+html.atlas .a-policy-dialog ul{padding-left:1.15rem}
+html.atlas .a-policy-dialog fieldset{border:0;margin:14px 0 0;padding:0;min-width:0}
+html.atlas .a-policy-dialog legend{font-weight:660;padding:0}
+html.atlas .a-policy-dialog label{display:grid;gap:5px;font:inherit;font-size:.86rem}
+html.atlas .a-policy-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+html.atlas .a-policy-fields input,html.atlas .a-policy-dialog select{min-width:0;width:100%;font:inherit;color:var(--text);background-color:var(--inset)}
+html.atlas .a-policy-presets{justify-content:flex-start;flex-wrap:wrap;margin:9px 0}
+html.atlas .a-policy-presets button{font:inherit;font-size:.78rem;padding:5px 8px;color:var(--muted);background:var(--inset);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+html.atlas .a-policy-actions{justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+html.atlas .a-policy-actions [type=submit]{background:var(--wash);border-color:var(--accent)}
+html.atlas .a-policy-error{color:var(--warn);margin:0}
+@media(max-width:350px){html.atlas .a-policy-fields{grid-template-columns:1fr}}

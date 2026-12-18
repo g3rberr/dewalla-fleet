@@ -1,0 +1,159 @@
+<style>
+#fleet-export{display:flex;align-items:center;gap:6px}
+#fleet-export #export-zip{padding:0 9px}
+#fleet-export #export-zip,#fleet-export .export-sheet,#sources .project-download{display:none!important}
+#fleet-export .export-ext{display:none}
+#fleet-export #feeds{padding:0 10px;gap:7px}
+#feeds small{font-size:12px}
+#feeds .dot,#sources .dot{display:inline-block;width:7px;height:7px;flex-shrink:0;border-radius:50%;background:#a39892}
+:is(#feeds,#sources) .dot[data-tone="ok"]{background:#59bc90}
+:is(#feeds,#sources) .dot[data-tone="old"]{background:#dca059}
+:is(#feeds,#sources) .dot[data-tone="issue"]{background:#f6745b}
+#sources{--p:#26221f;--border:#423a35;--soft:#302a26;--ink:#faf7f3;--dim:#bfb5ad;--hot:#ff765f;position:fixed;inset:0 0 0 auto;margin:0;width:min(425px,100%);height:100%;height:100dvh;max-height:none;max-width:none;box-sizing:border-box;border:0;border-left:1px solid var(--border);padding:0 24px 24px;background:var(--p);color:var(--ink);font:500 14px/1.5 system-ui,sans-serif;letter-spacing:-.02em;overflow:auto;overscroll-behavior:contain;box-shadow:-16px 0 48px #0f090620;touch-action:pan-y;pointer-events:auto;color-scheme:dark;font-variant-numeric:tabular-nums}
+html.light #sources{--p:#faf8f5;--border:#ded7d1;--soft:#f1ede9;--ink:#2c2421;--dim:#746962;--hot:#b33724;color-scheme:light}
+#sources::backdrop{background:#100c0a80}
+#sources[open]{animation:open-sources 280ms cubic-bezier(.22,.85,.23,1)}
+@keyframes open-sources{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#sources[open]{animation:none}}
+#sources *{box-sizing:border-box}
+#sources .top,#sources .row,#sources .line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sources .top{padding:21px 0 14px}
+#sources .fixed{position:sticky;top:0;background:var(--p);z-index:2;padding-bottom:13px}
+#sources .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#sources .tabs button{padding:6px;min-height:32px;font-size:12px}
+#sources .tabs .dot{width:5px;height:5px}
+#sources section{scroll-margin-top:135px}
+#sources button,#sources a,#sources label{cursor:pointer;touch-action:manipulation;color:inherit;font:inherit;pointer-events:auto}
+#sources h2,#sources h3,#sources p{margin:0}
+#sources h2{font-size:25px;line-height:1.25;font-weight:650;letter-spacing:-.045em}
+#sources h3{display:flex;gap:9px;align-items:center;font-size:17px;font-weight:650}
+#sources small,#sources p{font-size:13px;font-weight:450;color:var(--dim)}
+#sources p{line-height:1.53;margin:8px 0}
+#sources .info{color:var(--dim);font-size:12px}
+#sources section{border-top:1px solid var(--border);padding:21px 0 15px}
+#sources button,#sources .action{border-radius:10px;border:1px solid var(--border);padding:8px 12px;color:var(--ink);background:var(--soft);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#sources button:hover,#sources .action:hover{border-color:var(--dim)}
+#sources button:disabled{opacity:.55;cursor:progress}
+#sources .top button{font:400 23px/1 system-ui;width:36px;height:36px;border-radius:50%}
+#sources .link{color:var(--hot);text-decoration:none;font-size:13px}
+#sources .link:hover{text-decoration:underline}
+#sources .car{display:block;color:inherit;text-decoration:none;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:13px 15px;margin-top:10px}
+#sources .car:hover{border-color:var(--dim)}
+#sources .car strong{font-size:16px;letter-spacing:.025em}
+#sources .car .line{margin-top:5px;font-size:12px;color:var(--dim);flex-wrap:wrap;gap:4px}
+#sources .car em{font-size:12px;font-style:normal;color:var(--ink)}
+#sources .car[data-old] em{color:var(--hot)}
+#sources .actions{display:flex;align-items:center;gap:14px;margin:12px 0 6px;flex-wrap:wrap}
+#sources .sum{font-size:24px;font-weight:650;letter-spacing:-.045em}
+#sources details{margin-top:14px;color:var(--dim);font-size:13px}
+#sources summary{cursor:pointer}
+#sources .alert,#sources #fuel-status[data-state=error]{color:var(--hot)}
+#sources #fuel-status[data-state=stale]{color:var(--age)}
+#sources #fuel-storage{margin:14px 0;padding:14px;background:var(--soft);border:1px solid var(--border);border-radius:15px}
+#sources #fuel-storage p{margin:6px 0 0}
+#sources #fuel-storage .actions{gap:9px;margin:12px 0 0}
+#sources #fuel-storage button{min-height:40px}
+#sources #fuel-save{background:var(--ink);color:var(--p)}
+#sources #fuel-forget-yes{color:var(--hot);border-color:currentColor}
+#sources #fuel-storage-note:empty{display:none}
+#sources #fuel-storage-note[data-tone=issue]{color:var(--hot)}
+#sources #fuel-storage-note[data-tone=ok]{color:var(--ok)}
+#sources #fuel-section details summary{min-height:32px}
+#sources #fuel-section details[open] summary{color:var(--ink)}
+#sources [hidden]{display:none!important}
+@media(min-width:1071px){#fleet-export #export-zip .export-ext{display:inline}#fleet-export .export-ext::first-letter{text-transform:uppercase}}
+@media(min-width:1071px) and (max-width:1220px){#fleet-export #export-zip .export-ext{display:block}#fleet-export .export-label{display:none}}
+@media(min-width:1221px){#fleet-export #export-zip .export-label{display:inline}}
+@media(max-width:550px){#fleet-export #feeds small{display:none}#fleet-export #feeds{padding:0 8px;gap:4px}#fleet-export #export-zip{padding:0 8px}#sources{padding-left:17px;padding-right:17px}}
+</style>
+<style>
+@@LIVE_STYLE@@
+</style>
+<dialog id="sources" data-view="gps" aria-labelledby="sources-title">
+ <div class="top" id="sl-head">
+  <div class="sl-title"><h2 id="sources-title"><span class="dot" id="gps-ind"></span><span id="sl-heading">Мониторинг</span></h2><small>Баку · UTC+4</small></div>
+  <button id="sl-live" hidden>Сейчас</button>
+  <div id="gps-status">Запрашиваем координаты…</div>
+  <button id="gps-sync" title="Запросить координаты">Обновить</button>
+  <button id="sources-close" aria-label="Закрыть мониторинг" autofocus>×</button>
+ </div>
+ <nav class="tabs" aria-label="Разделы мониторинга">
+  <button id="show-gps" aria-pressed="true" aria-controls="gps-section"><span class="dot" id="gps-small"></span>GPS</button>
+  <button id="show-day" aria-pressed="false" aria-controls="sl-work">Разбор</button>
+  <button id="show-month" aria-pressed="false" aria-controls="fleet-month">30 дней</button>
+  <button id="show-fuel" aria-pressed="false" aria-controls="fuel-section"><span class="dot" id="fuel-small"></span>LUKOIL</button>
+ </nav>
+ @@LIVE_MAP@@
+ <div id="sl-rail">
+ <section id="gps-section">
+  @@LIVE_DETAIL@@
+  <details class="sl-list" id="sl-locations"><summary>Все машины и координаты</summary><div id="gps-cars"></div></details>
+  <div class="actions"><a class="link" href="https://baku.gps.az/" target="_blank" rel="noopener noreferrer">Открыть baku.gps.az</a></div>
+ </section>
+ @@WORK@@
+ @@MONTH@@
+ <section id="fuel-section">
+  <div class="row"><h3><span class="dot" id="fuel-ind"></span>LUKOIL</h3><button id="fuel-sync">Обновить</button></div>
+  <p id="fuel-status" role="status">Загружаем отчёт…</p>
+  <div id="fuel-overview" hidden><div id="fuel-total" class="sum"></div><small id="fuel-detail"></small><p id="fuel-notes"></p></div>
+  <div class="actions"><button id="fuel-open">Загрузить отчёт</button><input id="fuel-file" type="file" hidden accept=".xlsx,.csv,.tsv,.htm,.html,.json"><a class="link" href="https://cabinet.lukoil.az/lk/lk_pages/index/index.php" target="_blank" rel="noopener noreferrer">Кабинет</a></div>
+  <p class="alert" role="status" id="file-result" hidden></p>
+  <div id="fuel-storage" hidden>
+   <strong>Резервный отчёт</strong>
+   <p id="fuel-storage-info"></p>
+   <div id="fuel-storage-actions" class="actions">
+    <button id="fuel-save" type="button" hidden>Сохранить на сервере</button>
+    <button id="fuel-forget" type="button" hidden>Удалить копию</button>
+   </div>
+   <div id="fuel-forget-confirm" hidden>
+    <p>Удалить резервный отчёт с сервера? Операции в LUKOIL останутся. При следующем успешном подключении появится новая копия.</p>
+    <div class="actions">
+     <button id="fuel-forget-cancel" type="button">Отмена</button>
+     <button id="fuel-forget-yes" type="button">Удалить с сервера</button>
+    </div>
+   </div>
+   <p id="fuel-storage-note" role="status" aria-live="polite"></p>
+  </div>
+  <details id="fuel-browser"><summary>Из вкладки LUKOIL</summary>
+   <p>Для Chrome и Edge на компьютере. Входишь в кабинет как обычно. Расширение читает только видимые покупки из отчёта и передаёт их в эту вкладку.</p>
+   <div class="actions"><a class="link" href="/LUKOIL-Browser.zip" download="LUKOIL-Browser.zip">Скачать расширение</a></div>
+   <p>Распакуй ZIP. Открой chrome://extensions или edge://extensions, включи режим разработчика и нажми «Загрузить распакованное расширение». Выбери папку с manifest.json.</p>
+   <p>Обнови Fleet и оставь одну вкладку панели. Войди в кабинет и сформируй отчёт. На странице отчёта нажми «Передать в Fleet».</p>
+   <a class="link" target="_blank" rel="noopener noreferrer" href="https://cabinet.lukoil.az/lk/lk_pages/reports/cards_transactions/">Открыть отчёт в кабинете</a>
+   <p>Данные текущей выборки заменятся. Баланс и лимиты в таблицу покупок не входят. Для полной истории выведи все строки за нужный период.</p>
+  </details>
+  <details id="fuel-bridge"><summary>Синхронизация через компьютер</summary>
+   <p>Открой эту панель на компьютере, где доступен кабинет LUKOIL. Нужен Node.js 22 или новее.</p>
+   <p>Распакуй архив и открой папку connector. На Windows запусти start.cmd, на macOS — start.command, на Linux — start.sh.</p>
+   <p>Введи данные кабинета в окне программы. Оставь его открытым, нажми «Подключить ПК» и разреши браузеру доступ к локальной сети. Пароль остаётся в программе. Вкладка получает только отчёт.</p>
+   <div class="actions"><a class="link" href="/LUKOIL-Connect.zip" download="LUKOIL-Connect.zip">Скачать помощник</a><button type="button" id="fuel-connect">Подключить ПК</button></div>
+  </details>
+  <details><summary>Вставить таблицу без установки</summary>
+   <p>Скопируй в кабинете таблицу операций вместе с заголовками. Без отдельного сохранения данные останутся в этой вкладке.</p>
+   <textarea id="tab-separated" rows="3" aria-label="Таблица операций" placeholder="Вставь строки отчёта сюда" style="width:100%;font:inherit;background:var(--soft);border:1px solid var(--border);color:var(--ink);border-radius:8px;padding:8px"></textarea>
+   <button id="apply-paste">Прочитать таблицу</button>
+  </details>
+  <details><summary>Как загрузить операции</summary>
+   <p>В кабинете LUKOIL выгрузи отчёт по операциям карт. Подойдёт первый лист XLSX или CSV в UTF-8 до 5 МБ. Для старого XLS сохрани копию в формате XLSX.</p>
+   <p>Нужны номер карты, АЗС, товар, номер транзакции, дата и время, количество и сумма продажи. Укажи госномер в отчёте, чтобы связать покупку с машиной.</p>
+   <p>Файл обрабатывается в этой вкладке. До сохранения на сервере операции доступны только в этой вкладке.</p>
+  </details>
+ </section>
+ <section><small>Пока вкладка на экране, панель запрашивает координаты каждые 4 секунды. Время точки зависит от трекера. Если сигналу больше 10 минут, на карте остаётся последняя известная позиция. Итоги за 30 дней обновляются раз в полчаса, отчёт из кабинета — раз в 10 минут.</small></section>
+ <section class="project-download"><a class="action" href="/download.html" target="_blank" rel="noopener" style="text-decoration:none">Скачать проект</a><p>Локальный сервер, интерфейс и инструкция запуска.</p></section>
+ </div>
+ <div id="sl-picker" hidden role="dialog" aria-label="Дата трека по времени Баку">
+  <div class="sl-pick-top">
+   <button id="sl-month-back" type="button" aria-label="Предыдущий месяц">‹</button>
+   <button id="sl-month-title" type="button" aria-live="polite" title="Выбрать месяц"></button>
+   <button id="sl-month-next" type="button" aria-label="Следующий месяц">›</button>
+  </div>
+  <div id="sl-week" aria-hidden="true"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
+  <div id="sl-dates" role="group" aria-labelledby="sl-month-title"></div>
+  <div id="sl-picker-foot"><span id="sl-days-key">Есть поездки</span><button type="button" id="sl-yesterday">Вчера</button><button type="button" id="sl-pick-today">Сегодня</button></div>
+ </div>
+</dialog>
+<script>window.dewallaSnapshot={gps_status:'loading',fuel_status:'loading',vehicles:[]};</script>
+<script>
+@@FEEDS@@
+</script>

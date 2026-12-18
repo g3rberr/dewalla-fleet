@@ -1,0 +1,46 @@
+.aj-panel{container-type:inline-size;padding:clamp(16px,2.1vw,30px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;font-variant-numeric:tabular-nums}
+.aj-head,.aj-foot,.aj-tabs,.aj-foot>div,.aj-scale,.aj-empty{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.aj-head h2{margin:0}
+.aj-head p,.aj-hint,.aj-empty,.aj-numbers span,.aj-numbers small,.aj-foot span,.aj-scale{margin:0;color:var(--muted);font-size:.865rem}
+.aj-head p{margin-top:5px}
+.aj-tabs{gap:4px;padding:4px;background:var(--inset);border:1px solid var(--line);border-radius:13px}
+html.atlas .aj-tabs button{flex:1;padding:9px 14px;min-width:max-content;border-radius:9px;font-size:.88rem;color:var(--muted);font-weight:550;transition:background .22s,color .22s}
+html.atlas .aj-tabs button[aria-pressed=true]{color:var(--text);background:var(--raised);box-shadow:0 1px 5px #0001}
+html.atlas .aj-tabs button[aria-pressed=true]::before{content:'';display:inline-block;width:6px;height:6px;margin-right:8px;vertical-align:middle;border-radius:50%;background:var(--accent)}
+.aj-body{display:grid;align-items:center;gap:36px;grid-template-columns:minmax(408px,1fr) minmax(0,1.35fr)}
+.aj-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.aj-numbers div{display:grid;align-content:start;gap:6px}
+.aj-numbers b{font-size:clamp(1.05rem,1.42vw,1.32rem);font-weight:600;letter-spacing:-.03em}
+.aj-plot{min-width:0}
+.aj-bars{height:86px;display:grid;grid-template-columns:repeat(var(--aj-day-count,30),minmax(0,1fr));align-items:end;border-bottom:1px solid var(--line);background:linear-gradient(to top,transparent calc(50% - .5px),var(--line) 50%,transparent calc(50% + .5px));border-top:1px solid var(--line)}
+html.atlas .aj-bars button{height:100%;position:relative;display:flex;align-items:flex-end;justify-content:center;cursor:pointer}
+.aj-bars i{display:block;width:74%;height:var(--pct);min-height:2px;border-radius:4px 4px 1px 1px;transform-origin:50% 100%;background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 54%,var(--panel)));animation:aj-grow .48s cubic-bezier(.16,.76,.19,1) var(--lag) backwards}
+.aj-bars .gap i{background:var(--line)}
+.aj-bars .parked i{background:var(--muted)}
+.aj-bars button:is(:hover,:focus-visible) i{background:var(--accent)}
+.aj-bars button:is(:hover,:focus-visible)::after{content:attr(data-label);position:absolute;z-index:2;bottom:calc(var(--pct) + 8px);padding:6px 9px;white-space:pre;line-height:1.42;text-align:left;pointer-events:none;font-size:.8rem;background:var(--text);color:var(--bg);border-radius:8px}
+.aj-bars button:nth-child(-n+9)::after{left:0}
+.aj-bars button:nth-last-child(-n+9):not(:first-child)::after{left:auto;right:0}
+.aj-scale{padding-top:7px;font-size:.77rem}
+.aj-foot{border-top:1px solid var(--line);padding-top:12px}
+.aj-foot>div{margin-left:auto;gap:14px}
+.aj-foot .db-link{display:inline-flex;align-items:center;gap:6px;min-height:36px}
+@keyframes aj-grow{from{transform:scaleY(.045)}to{transform:scaleY(1)}}
+@container(max-width:785px){.aj-body{grid-template-columns:1fr;gap:20px}}
+@container(max-width:462px){.aj-tabs{width:100%}.aj-foot>div{width:100%;gap:4px}.aj-numbers b{font-size:.95rem}.aj-numbers span,.aj-numbers small{font-size:.79rem}.aj-head{align-items:flex-start}}
+@container(max-width:355px){.aj-numbers{display:flex;flex-direction:column}.aj-numbers div{display:flex;align-items:center;justify-content:space-between}.aj-numbers small{order:-1}.aj-foot>div{flex-direction:column;align-items:flex-start}.aj-tabs button{padding-inline:6px!important}}
+
+
+/* Timed observations are never a guess from daily mileage. */
+.aj-outside{border-top:1px solid var(--line);padding-top:1rem;display:grid;gap:.5rem}
+.aj-outside h3,.aj-outside p{margin:0}
+.aj-outside p,.aj-outside small{color:var(--muted);font-size:.86rem}
+.aj-vehicle{display:grid;gap:.4rem;min-width:0}
+.aj-vehicle>div,.aj-vehicle li{display:flex;gap:.5rem 1rem;align-items:baseline;flex-wrap:wrap}
+.aj-vehicle>div{justify-content:space-between}
+.aj-vehicle summary{cursor:pointer;width:fit-content;padding:.45rem 0}
+.aj-vehicle ul{margin:0;max-height:22rem;overflow:auto;padding:0}
+.aj-vehicle li{padding:.55rem 0;border-top:1px solid var(--line)}
+.aj-vehicle details[open]{min-width:0}
+
+.aj-phase-strip{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:.5rem 0}.aj-phase-strip div{display:grid;gap:2px}.aj-phase-strip small{color:var(--muted);font-size:.75rem}.aj-phase-strip b{font-size:.94rem;font-variant-numeric:tabular-nums}.aj-phase-strip b:first-letter{text-transform:uppercase}

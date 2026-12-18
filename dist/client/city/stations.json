@@ -1,0 +1,203 @@
+{
+  "attribution": "© OpenStreetMap contributors · ODbL 1.0 · Geofabrik Azerbaijan 2026-12-14T21:21:21Z · https://www.openstreetmap.org/copyright",
+  "candidates": [
+    {
+      "osmId": "node/1434230967",
+      "latitude": 40.3873313,
+      "longitude": 49.9545197,
+      "name": "Lukoil · Әhmәdli"
+    },
+    {
+      "osmId": "node/1620092867",
+      "latitude": 40.40732,
+      "longitude": 49.8647265,
+      "name": "Lukoil · Əhməd Rəcəbli"
+    },
+    {
+      "osmId": "node/1755262967",
+      "latitude": 40.3885888,
+      "longitude": 49.8812914,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/1979243991",
+      "latitude": 40.1064401,
+      "longitude": 49.4285003,
+      "name": "Lukoil · Qobustan qəsəbəsi"
+    },
+    {
+      "osmId": "node/2048189572",
+      "latitude": 40.4133545,
+      "longitude": 49.8027069,
+      "name": "LukOil · Şamaxinka"
+    },
+    {
+      "osmId": "node/2710533755",
+      "latitude": 40.5835744,
+      "longitude": 49.6610793,
+      "name": "Lukoil 16"
+    },
+    {
+      "osmId": "node/2781945727",
+      "latitude": 40.4790359,
+      "longitude": 49.7284026,
+      "name": "Lukoil 32 · Bakı-Sumqayıt yolu 16 km · Bakı - Sumqayıt yolu"
+    },
+    {
+      "osmId": "node/2781962812",
+      "latitude": 40.493457,
+      "longitude": 49.7152063,
+      "name": "Lukoil 53 · Bakı - Sumqayıt yolu"
+    },
+    {
+      "osmId": "node/2781976876",
+      "latitude": 40.4415969,
+      "longitude": 49.7719154,
+      "name": "Lukoil 3"
+    },
+    {
+      "osmId": "node/2909023322",
+      "latitude": 40.5730373,
+      "longitude": 49.73511,
+      "name": "Lunoil · Corat"
+    },
+    {
+      "osmId": "node/3595714190",
+      "latitude": 40.4121585,
+      "longitude": 49.9572055,
+      "name": "Lukoil 18"
+    },
+    {
+      "osmId": "node/3595781561",
+      "latitude": 40.4147748,
+      "longitude": 49.9230436,
+      "name": "Lukoil 9 · Koroğlu Dairəsi"
+    },
+    {
+      "osmId": "node/3597819779",
+      "latitude": 40.2228713,
+      "longitude": 49.5644608,
+      "name": "Lukoil · Qaradağ Sement"
+    },
+    {
+      "osmId": "node/3670390036",
+      "latitude": 40.3719101,
+      "longitude": 49.9283534,
+      "name": "Lukoil · 8 noyabr pr. · Nobel pr."
+    },
+    {
+      "osmId": "node/3905919160",
+      "latitude": 40.3365106,
+      "longitude": 49.7819197,
+      "name": "Lukoil · Sədərək TM"
+    },
+    {
+      "osmId": "node/3957166534",
+      "latitude": 40.5309211,
+      "longitude": 49.8521255,
+      "name": "Lukoil 52"
+    },
+    {
+      "osmId": "node/4198250850",
+      "latitude": 40.4973279,
+      "longitude": 49.9653496,
+      "name": "Lukoil 54 · Zabrat - Maştağa yolu"
+    },
+    {
+      "osmId": "node/4442334189",
+      "latitude": 40.3395427,
+      "longitude": 49.7884726,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/5769129070",
+      "latitude": 40.2347353,
+      "longitude": 49.5869096,
+      "name": "Lukoil 46 · Sahil Qəsəbəsi"
+    },
+    {
+      "osmId": "node/5769129554",
+      "latitude": 40.3441049,
+      "longitude": 49.7916871,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/6208376938",
+      "latitude": 40.3696339,
+      "longitude": 49.9744685,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/6328359485",
+      "latitude": 40.4318873,
+      "longitude": 49.7136047,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/8328322488",
+      "latitude": 40.6598751,
+      "longitude": 49.5224512,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/9758172164",
+      "latitude": 40.4272815,
+      "longitude": 49.8916144,
+      "name": "Lukoil · Böyük Şor"
+    },
+    {
+      "osmId": "node/9870972156",
+      "latitude": 40.3980032,
+      "longitude": 49.9353021,
+      "name": "Lukoil · 8-ci km"
+    },
+    {
+      "osmId": "node/10069342648",
+      "latitude": 40.3938493,
+      "longitude": 49.9898663,
+      "name": "Lukoil 6"
+    },
+    {
+      "osmId": "node/10239081648",
+      "latitude": 40.5135341,
+      "longitude": 49.8130766,
+      "name": "Lukoil · Novxanı - Binəqədi şossesi"
+    },
+    {
+      "osmId": "node/10609042157",
+      "latitude": 40.3731813,
+      "longitude": 49.9413076,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "node/10780522499",
+      "latitude": 40.4549419,
+      "longitude": 49.9125919,
+      "name": "Lukoil · Balaxanı yolu"
+    },
+    {
+      "osmId": "node/11071905430",
+      "latitude": 40.6104716,
+      "longitude": 49.5693939,
+      "name": "Lukoil 26"
+    },
+    {
+      "osmId": "node/13136275796",
+      "latitude": 40.4404463,
+      "longitude": 49.7721211,
+      "name": "Lukoil"
+    },
+    {
+      "osmId": "way/307497243",
+      "latitude": 40.4165707,
+      "longitude": 49.8355784,
+      "name": "Lukoil Azadlıq 1"
+    },
+    {
+      "osmId": "way/307500239",
+      "latitude": 40.4159416,
+      "longitude": 49.8366788,
+      "name": "Lukoil Azadlıq 2"
+    }
+  ]
+}

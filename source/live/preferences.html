@@ -1,0 +1,86 @@
+<div id="pref-zones" class="fp-wrap" hidden>
+ <details id="pref-zone-panel" open>
+  <summary>Геозоны <span id="pref-count"></span></summary>
+  <div id="pref-list"></div>
+  <button type="button" class="fp-new" id="pref-add">Создать геозону</button>
+  <form id="pref-zone-form" autocomplete="off" novalidate>
+   <div class="fp-heading"><strong id="pref-title">Новая геозона</strong><button id="pref-new" type="button">Отмена</button></div>
+   <label>Название<input id="pref-name" maxlength="80" placeholder="Например, Главный склад" required></label>
+   <div class="fp-fields">
+    <label>Тип места<select id="pref-kind">
+     <option value="warehouse">Склад</option>
+     <option value="site">Стройка</option>
+     <option value="station">АЗС</option>
+     <option value="service">Сервис</option>
+     <option value="parking">Парковка</option>
+    </select></label>
+    <label>Радиус, м<input id="pref-radiusM" inputmode="numeric" maxlength="6" required></label>
+   </div>
+   <div id="pref-station-box" hidden>
+    <button type="button" class="fp-catalog" id="pref-browse" aria-expanded="false" aria-controls="pref-catalog">Выбрать АЗС из OpenStreetMap</button>
+    <div id="pref-catalog" hidden>
+     <label>Поиск по названию или улице<input id="pref-search" type="search" placeholder="Например, Azadlıq" maxlength="80"></label>
+     <p id="pref-order"></p>
+     <div id="pref-results"></div>
+     <p><a class="link" href="/city/NOTICE.txt" target="_blank" rel="noopener">© OpenStreetMap contributors · ODbL</a></p>
+    </div>
+    <p id="pref-osm-note" role="status" hidden></p>
+    <label>Название АЗС в LUKOIL<input id="pref-station" maxlength="160" placeholder="Как в строке отчёта"></label>
+    <p>Проверь место по карте и точное название по отчёту LUKOIL. Если поле пустое, используется название зоны.</p>
+   </div>
+   <div class="fp-fields fp-places">
+    <button id="pref-pick" type="button" aria-pressed="false">Выбрать точку</button>
+    <button id="pref-here" type="button">Точка авто</button>
+   </div>
+   <div class="fp-fields">
+    <label>Широта<input id="pref-latitude" placeholder="40,…" maxlength="15" required></label>
+    <label>Долгота<input id="pref-longitude" placeholder="49,…" maxlength="15" required></label>
+   </div>
+   <p>Выбери место на карте, возьми показанную точку машины или введи координаты.</p>
+   <button id="pref-save-zone" class="fp-save" type="submit">Сохранить зону</button>
+   <button id="pref-remove" type="button" hidden>Удалить зону</button>
+   <div id="pref-confirm" class="fp-confirm" hidden>
+    <p>Удалить эту зону из расчётов на устройстве?</p>
+    <div class="fp-fields">
+     <button id="pref-keep" type="button">Оставить</button>
+     <button id="pref-delete" type="button">Удалить</button>
+    </div>
+   </div>
+  </form>
+  <p id="pref-zone-note" role="status"></p>
+ </details>
+ <p class="fp-storage" id="pref-zone-storage"></p>
+</div>
+<div id="pref-rules" class="fp-wrap" hidden>
+ <details id="pref-rule-panel">
+  <summary>Правила контроля</summary>
+  <form id="pref-rule-form" autocomplete="off" novalidate>
+   <p>Пороги действуют для всего парка. Очисти поле, чтобы отключить проверку.</p>
+   <div class="fp-fields">
+    <label>Скорость, км/ч<input id="pref-speedKmh" inputmode="decimal" maxlength="10"></label>
+    <label>Питание ниже, В<input id="pref-lowVolts" inputmode="decimal" maxlength="10"></label>
+    <label>Простой с зажиганием, мин<input id="pref-idleMin" inputmode="decimal" maxlength="10"></label>
+    <label>Стоянка, мин<input id="pref-stopMin" inputmode="decimal" maxlength="10"></label>
+   </div>
+   <p>При простое зажигание включено, при стоянке выключено. Без сигнала зажигания эти интервалы неизвестны.</p>
+   <label>Допуск до АЗС, м<input id="pref-refuelM" inputmode="decimal" maxlength="10"></label>
+   <p>Расстояние от точки заправки или границы её зоны. Для сверки нужна запись GPS в пределах 3 минут от покупки.</p>
+   <strong>Рабочее время в Баку</strong>
+   <div class="fp-fields">
+    <label>С <input type="time" id="pref-workStart"></label>
+    <label>До <input type="time" id="pref-workEnd"></label>
+   </div>
+   <p>Допустима смена через полночь. Оставь оба поля пустыми, если график не задан.</p>
+   <strong>Оценка затрат на простой</strong>
+   <div class="fp-fields">
+    <label>Норма, л/ч<input id="pref-idleLph" inputmode="decimal" maxlength="10"></label>
+    <label>Цена, ₼/л<input id="pref-priceAzn" inputmode="decimal" maxlength="10"></label>
+   </div>
+   <p>Время простоя в часах умножаем на норму и цену топлива. Укажи оба значения для расчёта в манатах.</p>
+   <button class="fp-save" type="submit">Сохранить правила</button>
+   <button id="pref-reset" type="button">Подставить исходные пороги</button>
+  </form>
+  <p id="pref-rule-note" role="status"></p>
+ </details>
+ <p class="fp-storage" id="pref-rule-storage"></p>
+</div>

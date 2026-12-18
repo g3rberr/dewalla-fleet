@@ -1,0 +1,30 @@
+{
+  "attribution": "LUKOIL-Azərbaycan · официальный локатор АЗС",
+  "sourceUrl": "https://www.lukoil.az/az/Suruculere/Lokator",
+  "dataUrl": "https://www.lukoil.az/api/cartography/GetSearchObjects?form=gasStation",
+  "checkedAt": "2026-12-18",
+  "scope": "Две однозначные записи локатора для проверяемых чеков; не полный каталог.",
+  "candidates": [
+    {
+      "name": "Yanacaqdoldurma stansiyası №13",
+      "latitude": 40.413316,
+      "longitude": 49.802694,
+      "source": "lukoil_locator",
+      "brand": "LUKOIL",
+      "city": "Baku",
+      "stationCode": "13",
+      "sourceUrl": "https://www.lukoil.az/az/Suruculere/Lokator",
+      "address": "Moscow pr.st."
+    },
+    {
+      "name": "Yanacaqdoldurma stansiyası №41Ф",
+      "latitude": 40.397745,
+      "longitude": 49.715195,
+      "source": "lukoil_locator",
+      "brand": "LUKOIL",
+      "city": "Baku",
+      "stationCode": "41F",
+      "sourceUrl": "https://www.lukoil.az/az/Suruculere/Lokator"
+    }
+  ]
+}

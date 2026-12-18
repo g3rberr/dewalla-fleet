@@ -1,0 +1,81 @@
+<div id="sl-stage">
+ <div id="sl-vehicles" role="group" aria-label="Машина на карте"></div>
+ <div id="sl-map-shell">
+  <div id="sl-map" role="region" aria-label="Положение машин на карте Баку"></div>
+  <div id="sl-mode">
+   <button id="sl-all" aria-pressed="true" title="Показать все машины">Весь парк</button>
+   <button id="sl-follow" aria-pressed="false" title="Центрировать на выбранной машине и следить за ней">Следить</button>
+  </div>
+  <div id="sl-camera" aria-label="Ракурс карты">
+   <button id="sl-left" aria-label="Повернуть влево" title="Повернуть влево"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 2 8M3 4v7h7"/></svg></button>
+   <button id="sl-3d" aria-pressed="true" title="Включить или выключить объёмную карту">3D</button>
+   <button id="sl-right" aria-label="Повернуть вправо" title="Повернуть вправо"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10a8 8 0 1 0-2 8M21 4v7h-7"/></svg></button>
+  </div>
+  <div id="sl-picking" hidden>Выбери центр зоны на карте <button id="sl-cancel">Отмена</button></div>
+  <button type="button" id="sl-unpreview" hidden>Вернуться к машине</button>
+  <div id="sl-map-tools">
+   <button id="sl-in" aria-label="Приблизить карту">+</button>
+   <button id="sl-out" aria-label="Отдалить карту">−</button>
+   <button id="sl-center" aria-label="Показать выбранную точку" title="К выбранной точке"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="7"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button>
+  </div>
+  <div id="sl-map-note" hidden></div>
+  <div id="sl-attrib"><a href="/city/NOTICE.txt" target="_blank" rel="noreferrer">О карте</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap</a></div>
+ </div>
+ <div id="sl-period">
+  <button id="sl-hourly" aria-pressed="true">За час</button>
+  <button id="sl-today-btn" aria-pressed="false">Сегодня</button>
+  <div id="sl-calendar">
+   <button id="sl-prev" title="Предыдущий день" aria-label="Предыдущий день">‹</button>
+   <button id="sl-date" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="sl-picker" title="Дата трека по Баку">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" width="17" height="17" aria-hidden="true"><rect x="2.5" y="4.25" width="15" height="13" rx="3"/><path d="M6.5 2v4m7-4v4M3 8.5h14m-10.5 4h3"/></svg>
+    <span id="sl-date-label"></span>
+   </button>
+   <button id="sl-next" title="Следующий день" aria-label="Следующий день">›</button>
+  </div>
+  <span id="sl-message" role="status"></span>
+  <button class="sl-flat" id="sl-retry" hidden>Повторить</button>
+ </div>
+ <div id="sl-timeline">
+  <div class="sl-line">
+   <strong><select id="sl-metric" aria-label="Что показать на графике">
+    <option value="speed">Скорость</option><option value="course">Курс</option><option value="ignition">Зажигание</option>
+    <option value="power">Питание</option><option value="sat">Спутники</option><option value="altitude">Высота</option>
+   </select><span id="sl-velocity"></span></strong>
+   <span id="sl-stamp">Трек за час</span>
+   <select id="sl-rate" aria-label="Скорость воспроизведения" title="Скорость воспроизведения">
+    <option value="1">1×</option><option value="10">10×</option><option value="30">30×</option>
+    <option value="60" selected>60×</option><option value="120">120×</option><option value="600">600×</option>
+   </select>
+   <button id="sl-now" title="Вернуться к текущим координатам">Сейчас</button>
+  </div>
+  <div id="sl-player">
+   <button id="sl-play" aria-label="Воспроизвести трек">
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M7 4.7a1 1 0 0 1 1.53-.85l11.5 7.3a1 1 0 0 1 0 1.7l-11.5 7.3A1 1 0 0 1 7 19.3Z"/></svg>
+    <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1"/><rect x="14" y="4" width="4.5" height="16" rx="1"/></svg>
+   </button>
+   <div id="sl-graph">
+    <svg viewBox="0 0 640 64" preserveAspectRatio="none" aria-hidden="true">
+     <defs><linearGradient id="sl-shade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="currentColor" stop-opacity=".35"/><stop offset="1" stop-color="currentColor" stop-opacity=".015"/></linearGradient>
+      <clipPath id="sl-past"><rect id="sl-progress" x="0" y="0" width="640" height="64"/></clipPath>
+     </defs>
+     <rect id="sl-range-highlight" x="0" y="0" width="0" height="64" fill="currentColor" opacity=".17" rx="3"/>
+     <path id="sl-future" fill="none" stroke="var(--dim)" stroke-opacity=".56" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+     <g clip-path="url(#sl-past)">
+     <path id="sl-fill" fill="url(#sl-shade)"/><path id="sl-line" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+     </g>
+    </svg>
+    <i id="sl-cursor"></i>
+    <input id="sl-slider" type="range" min="0" max="10000" value="10000" aria-label="Выбрать точку по времени">
+    <span id="sl-empty" hidden>Недостаточно точек за час</span>
+   </div>
+  </div>
+  <div id="sl-scale"><span id="sl-start"></span><span id="sl-count"></span><span id="sl-end"></span></div>
+  <form id="sl-range-form" aria-label="Участок маршрута" hidden>
+    <label>От <input id="sl-range-from" type="time" step="1" required></label>
+    <label>До <input id="sl-range-to" type="time" step="1" required></label>
+    <button type="submit">Выбрать участок</button>
+    <button type="button" id="sl-range-clear" disabled>Сбросить</button>
+    <output id="sl-range-info" aria-live="polite">Выберите время по Баку на день трека.</output>
+  </form>
+ </div>
+</div>

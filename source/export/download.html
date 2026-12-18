@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Помощь · Dewalla Fleet</title>
+<link rel="icon" href="/dewalla.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1c1917;color:#faf8f6;font:16px/1.55 system-ui,sans-serif;letter-spacing:-.015em}
+main{width:min(100%,560px);margin:clamp(28px,10vh,120px) auto;padding:0 24px 32px}
+h1{font-size:clamp(32px,6vw,42px);line-height:1.08;letter-spacing:-.047em;margin:40px 0 16px}
+h2{font-size:19px;margin:0 0 6px}a{color:inherit;text-underline-offset:4px}p,ol{color:#c8bfb7;margin:0 0 16px}
+ol{font-size:14px;padding-left:22px;margin-top:24px}li{margin:7px 0}li::marker{color:#ff7967}
+aside{border-top:1px solid #49403a;padding:24px 0;margin-top:30px}
+.back{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600}.back span{margin-left:auto;color:#cebfb5;font-size:13px}
+code{font:13px ui-monospace,monospace;color:#faf8f6}
+</style></head>
+<body><main>
+<a class="back" href="/"><img src="/dewalla.svg" width="26" height="28" alt="">Dewalla Fleet <span>К панели</span></a>
+<h1>Помощь по запуску</h1>
+<p>Dewalla Fleet использует данные подключённых кабинетов GPS и LUKOIL. Доступ к системам настраивает владелец сервиса.</p>
+<ol>
+<li>Для локального запуска установи <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js 22 или новее</a>.</li>
+<li>В папке проекта запусти <code>start.cmd</code> в Windows, <code>start.command</code> в macOS или <code>sh start.sh</code> в Linux.</li>
+<li>Учетные данные вводятся только при локальном запуске и остаются в памяти процесса.</li>
+<li>Открой <code>http://127.0.0.1:3000/</code> на том же компьютере.</li>
+</ol>
+<aside><h2>Безопасность</h2><p>Не передавай файл настроек, пароль, снимки смен или выгрузки другим людям. Для региональных ограничений LUKOIL используй только компьютер и сеть, где официальный кабинет разрешает доступ.</p></aside>
+</main></body></html>

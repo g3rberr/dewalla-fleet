@@ -1,0 +1,166 @@
+@font-face{font-family:Plex;src:url('/assets/assets/fonts/IBMPlexSans-Variable.ttf');font-weight:100 800;font-display:swap}
+@font-face{font-family:Manrope;src:url('/assets/assets/fonts/Manrope.ttf');font-weight:200 800;font-display:swap}
+@font-face{font-family:PlexMono;src:url('/assets/assets/fonts/IBMPlexMono-Medium.ttf');font-weight:500;font-display:swap}
+html:root.atlas{--bg:#181716;--panel:#23211f;--raised:#2c2a28;--text:#f7f5f2;--muted:#b3ada6;--line:#393634;--accent:#ff7864;--good:#88d5ad;--warn:#f5bb78;--inset:#1e1d1b;--wash:color-mix(in srgb,var(--accent) 10%,transparent);--surface:var(--bg);color-scheme:dark;scroll-padding-top:82px}
+html:root.atlas.light{--bg:#f4f4f2;--panel:#fff;--raised:#f4f2ef;--text:#24201e;--muted:#706b66;--line:#e4e0dc;--accent:#c13f2e;--good:#27714d;--warn:#945305;--inset:#f8f6f5;color-scheme:light}
+html.atlas body{margin:0;background:var(--bg);color:var(--text);font:450 16px/1.45 Plex,system-ui,sans-serif;letter-spacing:-.016em;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+html.atlas #dewalla-startup,html.atlas #fleet-export>.export-action{display:none!important}
+html.atlas #fleet-export{position:static}
+html.atlas #fleet-export .export-sheet{top:68px;right:min(4vw,48px);z-index:19990;background:var(--panel);color:var(--text)}
+html.atlas .a-pop,html.atlas #atlas,html.atlas #atlas *,html.atlas .a-pop *{box-sizing:border-box}
+:where(html.atlas) :where(button,select,input,textarea){font:inherit;letter-spacing:inherit;color:inherit;accent-color:var(--accent);-webkit-tap-highlight-color:transparent}
+:where(html.atlas) :where(button){background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+html.atlas button:disabled{opacity:.45;cursor:default}
+html.atlas a{color:inherit;text-underline-offset:4px}
+html.atlas :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#atlas :where(h1,h2,h3,h4,p){margin:0}
+#atlas :where(h1,h2,h3,h4),.a-brand{font-family:Manrope,Plex,system-ui,sans-serif;letter-spacing:-.038em;line-height:1.24;font-weight:720}
+#atlas h1{font-size:clamp(1.7rem,2.4vw,2.2rem)}
+#atlas :where(h2){font-size:1.25rem}
+#atlas :where(h3){font-size:1.05rem}
+#atlas :where(button,select,a){transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease}
+#atlas svg:not([width="100%"]){flex-shrink:0;vertical-align:middle}
+#atlas :where(small){font-size:.875rem;color:var(--muted)}
+html.atlas .a-btn,.atlas .a-field,.atlas select{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;border-radius:12px;background-color:var(--panel);padding:9px 14px;border:1px solid var(--line);font-size:.9375rem;font-weight:530;line-height:1.3;text-decoration:none;max-width:100%;touch-action:manipulation}
+html.atlas .a-field{background:var(--inset)}
+html.atlas .a-btn.primary{background:var(--accent);border-color:transparent;color:var(--bg);font-weight:650}
+html.atlas .a-btn:hover:not(:disabled),.atlas select:hover{border-color:color-mix(in srgb,var(--text) 32%,var(--line))}
+html.atlas .a-btn.primary:hover{background:color-mix(in srgb,var(--accent) 90%,var(--text))}
+html.atlas select:not([multiple]){appearance:none;cursor:pointer;padding-right:32px!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%23968e89' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")!important;background-position:right 10px center!important;background-repeat:no-repeat!important;text-overflow:ellipsis}
+.a-panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 2px 6px #00000005}
+.a-chip{display:inline-flex;align-items:center;gap:6px;border-radius:8px;font-size:.875rem;font-weight:550;padding:4px 9px;background:var(--raised);color:var(--muted)}
+.a-header{height:76px;position:sticky;top:0;z-index:80;background:var(--bg);border-bottom:1px solid var(--line)}
+.a-top,.a-wrap{width:calc(100% - clamp(56px,8.5vw,160px));max-width:1420px;margin:auto}
+.a-top,.a-brand,.a-top nav,.a-actions,.a-filters,.a-toolbar,.a-download,.a-calfoot,.a-caltop,.a-choice button,.a-more button{display:flex;align-items:center}
+.a-top{height:100%;gap:clamp(22px,3vw,60px)}
+html.atlas .a-brand{font:800 1.32rem Manrope,sans-serif;letter-spacing:-.06em;white-space:nowrap}
+.a-brand img{margin-right:8px;width:29px;height:32px}
+.a-brand span{font-weight:480;color:var(--muted);margin-left:5px}
+.a-top nav{height:100%;gap:clamp(16px,2.1vw,36px)}
+html.atlas .a-top nav button{position:relative;height:100%;font-size:.97rem;font-weight:500;color:var(--muted)}
+.a-top nav svg,.a-bottom{display:none}
+html.atlas .a-top nav button:is([aria-current],:hover){color:var(--text)}
+.a-top nav button[aria-current]::after{position:absolute;content:'';bottom:-1px;left:0;right:0;border-bottom:3px solid var(--accent);border-radius:8px;animation:a-line .35s cubic-bezier(.15,.8,.25,1)}
+.a-actions{gap:7px;margin-left:auto}
+html.atlas .a-action,html.atlas .a-driver{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;color:var(--muted)}
+html.atlas .a-driver{color:var(--text);background:var(--raised);border:1px solid var(--line);margin-left:4px}
+html.atlas .a-download{font-size:.9rem;font-weight:520;gap:8px;border-radius:11px;height:39px;padding:0 13px;border:1px solid var(--line);margin-right:8px}
+.a-actions .a-download svg{color:var(--accent)}
+html.atlas .a-actions button:hover{background-color:var(--raised);color:var(--accent)}
+.a-toolbar{display:flex;justify-content:space-between;margin:33px 0 25px;gap:14px}
+.a-select{position:relative;display:flex;max-width:220px;align-items:center}
+.a-select svg{position:absolute;left:12px;pointer-events:none;color:var(--muted)}
+.a-filters{gap:10px;min-width:0}
+html.atlas .a-filters select{padding-left:39px;min-width:149px;width:100%}
+html.atlas .a-period{gap:10px;white-space:nowrap}
+.a-period svg{color:var(--muted)}
+.a-wrap{padding-bottom:50px}
+.a-wrap.a-view-map,.a-wrap.a-view-driver{max-width:none;width:100%;margin:0;padding:0}
+.a-wrap:not(.a-view-map) #a-work{animation:a-show .32s cubic-bezier(.2,.8,.25,1)}
+/* A deep link to a receipt opens its own panel. Keep the workspace behind
+   it stationary, so the page and receipt do not slide in on top of each other. */
+.a-wrap.a-view-fuel #a-work{animation:a-fuel-arrive 190ms cubic-bezier(.22,.72,.24,1)}
+@keyframes a-fuel-arrive{from{opacity:.92}to{opacity:1}}
+.a-loading,.a-center{min-height:55vh;display:flex;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px}
+.a-center{flex-direction:column}.a-center p{color:var(--muted)}
+.a-loading{font:700 1.7rem Manrope;min-height:98vh;letter-spacing:-.05em}
+.a-van{display:inline-grid;place-items:center;width:94px;max-width:100%;animation:a-car-in .52s cubic-bezier(.23,.85,.22,1)}
+.a-van.hero{width:290px;animation-duration:.78s}
+.a-van canvas{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px #10060030)}
+.a-pop{position:fixed;z-index:30000;width:max-content;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:18px;padding:6px;box-shadow:0 18px 56px #11090033,0 2px 10px #11090014;animation:a-show .16s ease-out;font:500 15px/1.4 Plex,system-ui,sans-serif;letter-spacing:-.015em;overscroll-behavior:contain}
+.a-choice [role="listbox"]{overflow:auto;max-height:min(350px,58vh)}
+html.atlas .a-choice input{width:100%;margin-bottom:5px}
+html.atlas .a-choice button,html.atlas .a-more button{width:100%;min-height:41px;justify-content:space-between;text-align:left;border-radius:10px;padding:8px 11px;gap:12px}
+html.atlas .a-choice button:hover,html.atlas .a-more button:hover{background:var(--raised)}
+html.atlas .a-choice button[aria-selected=true]{color:var(--accent);background:var(--wash)}
+html.atlas .a-more button{min-width:208px;justify-content:flex-start}
+.a-pop.a-calendar{width:360px;padding:15px}
+.a-presets{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+html.atlas .a-presets button{border-radius:9px;background:var(--raised);padding:7px 2px;font-size:.83rem}
+.a-caltop,.a-calfoot{justify-content:space-between;gap:6px}
+.a-caltop{margin:10px 0 5px}
+html.atlas .a-caltop button{padding:9px;font-weight:640}
+.a-caltop button,.a-months button{text-transform:capitalize}
+.a-days,.a-months{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;text-align:center}
+.a-days span{font-size:.8rem;color:var(--muted);padding:4px}
+.a-months{grid-template-columns:repeat(3,1fr);gap:6px}
+html.atlas .a-days button,html.atlas .a-months button{position:relative;min-height:38px;border-radius:10px;font-weight:520}
+html.atlas .a-months button{height:55px}
+html.atlas .a-days .outside{color:var(--muted)}
+html.atlas .a-days .mid{border-radius:0;background:var(--wash)}
+html.atlas .a-days .today{box-shadow:inset 0 0 0 1px var(--accent)}
+html.atlas .a-calendar button:is(:hover,.chosen):not(:disabled){color:var(--accent);background:var(--wash)}
+html.atlas .a-calendar button.on{background:var(--accent);color:var(--bg)}
+.a-days .has:after{content:'';width:4px;height:4px;background:currentColor;border-radius:50%;position:absolute;bottom:3px;left:calc(50% - 2px)}
+.a-cal-note{padding:8px 0 10px;color:var(--muted);font-size:.82rem;text-align:center}
+.a-calfoot{border-top:1px solid var(--line);padding-top:12px}
+.a-calfoot small{font-size:.86rem}
+.a-config{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.a-setting{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:26px}
+.a-setting p,.a-footnote{color:var(--muted);font-size:.95rem}
+.a-setting .a-btn{margin-top:auto}
+.a-wrap p.a-footnote{margin-top:22px}
+.a-symbol{display:inline-grid;place-items:center;width:42px;height:42px;color:var(--accent);background:var(--wash);border-radius:13px;flex-shrink:0}
+#atlas-toast{position:fixed;z-index:32000;background:var(--text);color:var(--bg);font:550 .95rem Plex,system-ui;bottom:max(28px,env(safe-area-inset-bottom));left:50%;width:max-content;max-width:90vw;transform:translateX(-50%);border-radius:15px;padding:13px 20px;box-shadow:0 12px 40px #0002}
+@keyframes a-line{from{transform:scaleX(.2)}}
+@keyframes a-show{from{opacity:.42;transform:translateY(7px)}}
+@keyframes a-car-in{from{opacity:.2;transform:translateX(-18%) rotate(-1.5deg)}}
+@media(min-width:900px) and (max-width:1210px){.a-top,.a-wrap{width:calc(100% - 60px)}.a-download span{display:none}.a-top nav{gap:16px}html.atlas .a-top nav button{font-size:.92rem}.a-top{gap:24px}.a-actions{gap:3px}html.atlas .a-download{padding:0 9px;margin-right:2px}}
+@media(min-width:900px) and (max-width:990px){.a-top{gap:16px}.a-top nav{gap:13px}.a-top,.a-wrap{width:calc(100% - 36px)}}
+@media(max-width:899px){
+.a-top,.a-wrap{width:calc(100% - 36px)}
+.a-header{height:63px}.a-top{gap:8px}.a-top nav,.a-download span{display:none}
+html.atlas .a-download{margin:0;padding:0;border:0;height:39px;width:39px;justify-content:center}
+html.atlas .a-brand{font-size:1.14rem}.a-actions{gap:2px}.a-brand img{width:25px;margin-right:5px}
+.a-toolbar{flex-wrap:wrap;margin:23px 0 18px}
+.a-wrap{padding-bottom:calc(85px + env(safe-area-inset-bottom))}
+.a-bottom{position:fixed;display:grid;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);grid-template-columns:repeat(5,1fr);z-index:90;padding-bottom:env(safe-area-inset-bottom)}
+html.atlas .a-bottom button{height:66px;display:grid;justify-items:center;place-content:center;gap:4px;font-size:.8rem;color:var(--muted);font-weight:520}
+html.atlas .a-bottom button[aria-current]{color:var(--accent)}
+.a-pop.a-more{width:calc(100vw - 20px)}
+.a-config{grid-template-columns:1fr 1fr}
+#atlas-toast{bottom:calc(74px + env(safe-area-inset-bottom))}
+html.atlas .a-btn,html.atlas .a-field,html.atlas select{min-height:44px}
+}
+@media(max-width:620px){
+.a-top,.a-wrap{width:calc(100% - 28px)}.a-select{flex:1;min-width:0;max-width:none}
+.a-filters{width:100%;gap:7px}html.atlas .a-period{flex:1;justify-content:center;font-size:.86rem;gap:6px;padding:8px 10px}html.atlas .a-filters select{min-width:0;font-size:.87rem}
+.a-config{grid-template-columns:1fr}
+.a-setting{padding:20px}
+.a-choice [role=listbox]{max-height:50dvh}
+html.atlas .a-choice button{min-height:47px}
+}
+@media(max-width:354px){
+ html.atlas .a-actions button{width:35px}
+ html.atlas .a-brand{font-size:1.04rem}
+ .a-filters{display:grid;grid-template-columns:1fr}
+ html.atlas .a-filters .a-period svg:last-child{display:block}
+}
+@media(max-width:390px){.a-period svg:last-child,.a-select svg{display:none}html.atlas .a-filters select{padding-left:8px}.a-brand img{margin-right:3px}}
+@media(prefers-reduced-motion:reduce){html.atlas *,html.atlas *::before,html.atlas *::after{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}
+
+/* Keep intrinsic high-DPI canvas sizes out of the parent grid. */
+.a-van,.sw-root .sw-art,.dr-model{grid-template-columns:minmax(0,1fr);min-width:0}
+.a-van canvas,.dr-van canvas{min-width:0;max-width:100%;height:auto}
+.a-mini-range{display:none}
+@media(max-width:620px){
+ .a-toolbar,.a-filters,.a-select,.a-period{min-width:0;max-width:100%}
+ .a-filters{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr)}
+ html.atlas .a-filters .a-period{padding-inline:6px;min-height:46px;gap:6px;white-space:normal;line-height:1.26}
+ .a-filters .a-select{width:100%}
+ html.atlas .a-filters .a-select select{height:46px;min-width:0;max-width:100%}
+ .a-mini-range{display:inline;text-wrap:balance}
+ .a-long-range{display:none}
+ .a-top{gap:4px}
+}
+@media(max-width:435px){
+ .a-select svg,html.atlas .a-filters .a-period svg:last-child{display:none}
+ html.atlas .a-filters .a-select select{padding-left:9px;padding-right:24px!important;background-position:right 6px center}
+ html.atlas .a-actions button[data-ui=prefs]{display:none}
+}
+@media(max-width:354px){
+ .a-filters{grid-template-columns:minmax(0,1fr)}
+ .a-mini-range{display:none}
+ .a-long-range{display:inline}
+}
+@media(pointer:coarse){html.atlas :is(input,textarea):not([type=checkbox],[type=range],[type=radio]){font-size:max(16px,1rem)}}

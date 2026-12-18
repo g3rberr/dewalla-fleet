@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+**/__pycache__/
+source/stage/
+.dewalla-private/
+.dewalla-schedule.json
+.dewalla-derived/

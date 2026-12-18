@@ -1,0 +1,41 @@
+<div id="sl-no-data">Ждём данные GPS…</div>
+<div id="sl-detail" hidden>
+ <div id="sl-profile">
+  <div><h3 id="sl-plate"></h3><div id="sl-model"></div><span id="sl-state"></span></div>
+  <div id="sl-hero" hidden></div>
+ </div>
+ <section id="sl-run" hidden>
+  <div class="sl-line"><strong id="sl-run-title"></strong><button class="sl-flat" id="sl-whole">Весь день</button></div>
+  <div id="sl-leg"></div>
+  <small id="sl-leg-note"></small>
+ </section>
+ <div id="sl-place">
+  <div class="sl-line"><b id="sl-address"></b><span id="sl-age"></span></div>
+  <p id="sl-zones" hidden></p>
+  <div class="sl-coords">
+   <a id="sl-location" title="Открыть в OpenStreetMap" target="_blank" rel="noreferrer"></a>
+   <button id="sl-copy" title="Копировать координаты" aria-label="Копировать координаты">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke="currentColor"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
+   </button>
+   <span id="sl-notice" role="status"></span>
+  </div>
+  <div id="sl-fix"></div>
+ </div>
+ <div id="sl-day" hidden>
+  <div class="sl-line"><strong id="sl-day-title">Сегодня</strong><button class="sl-flat" id="sl-days">За 30 дней</button></div>
+  <div class="sl-stats" id="sl-today"></div><small id="sl-asof"></small>
+ </div>
+ <div id="sl-trips" hidden>
+  <div class="sl-line"><strong id="sl-trip-title">Поездки</strong><button id="sl-show-date" class="sl-flat">Весь день</button></div>
+  <div id="sl-list"></div>
+  <small id="sl-trip-note"></small>
+ </div>
+ <div id="sl-stats" class="sl-stats"></div>
+ <div id="sl-hour">
+  <div class="sl-line"><strong id="sl-hour-title">Трек за час</strong><button class="sl-flat" id="sl-csv" title="Скачать точки в CSV">Скачать CSV</button></div>
+  <div class="sl-stats" id="sl-summary"></div>
+  <details id="sl-raw"><summary>Участки трека</summary>
+  <div id="sl-parts"></div>
+  <p class="info" id="sl-hint"></p></details><button class="sl-flat" id="sl-log-link">Все события и отклонения</button>
+ </div>
+</div>

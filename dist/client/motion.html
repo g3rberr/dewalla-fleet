@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Карточка машины · Dewalla Fleet</title>
+<style>
+:root{color-scheme:dark;--muted:#c0b5ac;--ink:#f4efe9;--line:#463d37;--accent:#ff6958}
+*{box-sizing:border-box}body{margin:0;background:#1c1917;color:var(--ink);font:500 15px/1.5 system-ui,sans-serif}
+main,nav{max-width:1072px;padding:0 30px;margin:auto}header{border-bottom:1px solid var(--line)}
+nav,figure figcaption,.bar,.controls,.modes,.info{display:flex;align-items:center;justify-content:space-between}
+nav{height:74px}nav a{font-size:14px;color:var(--muted);text-decoration:none}.brand{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:20px;letter-spacing:-.7px}.brand svg{margin-right:5px;width:30px}
+.bar{margin:40px 0 24px;gap:16px;flex-wrap:wrap}h1{font-size:clamp(28px,4vw,40px);margin:0;line-height:1.2;letter-spacing:-.05em}
+p{margin:6px 0 0;color:var(--muted)}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+figure{margin:0;background:#211e1b;overflow:hidden;border-radius:17px;border:1px solid var(--line)}figure+figure{background:#282320}
+figcaption{padding:19px 22px 0;font-weight:720;font-size:16px}figcaption small{font-weight:500;letter-spacing:-.02em;color:var(--muted)}
+figure svg{width:100%;height:auto;display:block;touch-action:pan-y}button,input{cursor:pointer;touch-action:manipulation}
+button{color:var(--muted);border:0;background:none;font:inherit;font-size:14px;font-weight:650;border-radius:9px;min-height:38px;padding:0 14px}
+button:hover,a:hover{color:white}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.modes{padding:3px;border:1px solid var(--line);background:#241f1c;border-radius:12px}
+.modes [aria-pressed=true]{color:var(--ink);background:#3a322e}.controls{gap:10px;padding:8px 0 19px;justify-content:start}
+#play{background:var(--ink);color:#201a18;min-width:118px}.step{padding:0;width:38px;border:1px solid var(--line);font-size:20px}
+output{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:650}input{width:100%;height:28px;display:block;margin:20px 0 0;accent-color:var(--accent)}
+.info{padding:18px 0;border-top:1px solid var(--line);gap:20px;align-items:start}.info p{font-size:14px;max-width:770px;margin:0;line-height:1.65}
+.info a{color:var(--accent);white-space:nowrap;text-decoration:none}
+@media(max-width:735px){main,nav{padding-left:16px;padding-right:16px}nav{height:56px}.brand{font-size:17px}.brand svg{width:26px}nav a{font-size:13px}.bar{margin:20px 0 14px;gap:14px}p{font-size:13px}.pair{gap:9px}figure figcaption{font-size:14px;padding:11px 14px 0}.modes{width:100%}.modes button{flex:1;padding:0 5px;font-size:13px;min-height:32px}.controls{gap:6px;flex-wrap:wrap;padding:6px 0 14px}#play{min-width:96px;padding:0 9px}.info{padding:14px 0;gap:8px;flex-wrap:wrap}.info p{font-size:13px}#now{font-size:12px}}
+@media(max-width:575px){.pair{grid-template-columns:1fr}figure svg{height:clamp(110px,18vh,210px)}.step{width:32px}input{margin-top:8px}}
+</style></head>
+<body><header><nav><a class="brand" href="./"><svg viewBox="0 0 28 28"><path id="mark" fill="#ed0000" d="M16 0H24V17C24 22.52 19.52 27 14 27C8.48 27 4 22.52 4 17C4 11.48 8.48 7 14 7H15V15H14C12.9 15 12 15.9 12 17C12 18.1 12.9 19 14 19C15.1 19 16 18.1 16 17Z"/></svg><b>Dewalla</b> Fleet</a><a href="./">Открыть панель</a></nav></header>
+<main><div class="bar"><div><h1>Карточка машины</h1><p>Сравнение по формулам движения из Flutter</p></div>
+<div class="modes" role="group" aria-label="Этап движения"><button>Въезд</button><button>В покое</button><button>Курсор</button></div></div>
+<div class="pair"><figure><figcaption>Исходный дизайн <small>DW-101</small></figcaption><svg viewBox="0 0 288 144" role="img" aria-label="Исходный кузов"></svg></figure>
+<figure><figcaption>Новая версия <small>00-XX-001</small></figcaption><svg viewBox="0 0 288 144" role="img" aria-label="Кузов со знаком Dewalla"></svg></figure></div>
+<input type="range" min="0" max="50" value="50" id="frame" aria-label="Положение машины">
+<div class="controls"><button id="play">Повторить</button><button class="step" id="prev" aria-label="Назад">‹</button><button class="step" id="next" aria-label="Вперёд">›</button><output for="frame" id="now"></output></div>
+<div class="info"><p id="note"></p><a id="download" href="./download.html">Скачать ZIP</a></div>
+</main><script>
+if(location.protocol==='file:'){document.querySelectorAll('nav a').forEach(el=>el.href='Dewalla-Fleet.html');document.querySelector('#download').hidden=true}
+const $=s=>document.querySelector(s), slider=$('#frame'),button=$('#play'),modes=[...document.querySelectorAll('.modes button')];
+const screens=[...document.querySelectorAll('figure svg')];
+const durations=[800,4000,1600];
+let mode=0,index=50,request=0,stamp=0;
+function ease(time){
+ const f=(t,a,b)=>3*t*(1-t)*(1-t)*a+3*(1-t)*t*t*b+t*t*t;
+ let lo=0,hi=1;
+ for(let i=0;i<16;i++){const m=(lo+hi)/2;if(f(m,.2,.2)<time)lo=m;else hi=m}
+ return f((lo+hi)/2,.7,1);
+}
+function draw(svg,brand,progress,phase,px,py) {
+ const A=(-8-8*py)*Math.PI/180,B=(-22+px*25-35*(1-progress))*Math.PI/180;
+ const sa=Math.sin(A),ca=Math.cos(A),sb=Math.sin(B),cb=Math.cos(B);
+ function point(x,y,z){
+  const u=(x-32)*3,v=(y-16)*3,w=z*cb-u*sb,r=1+.0012*(w*ca+v*sa);
+  return [144-30*(1-progress)+(u*cb+z*sb)/r,72+Math.sin(phase*Math.PI*2)*6+(v*ca-w*sa)/r]
+ }
+ let s='<defs><radialGradient id="shadow'+brand+'"><stop stop-opacity=".36"/><stop offset="1" stop-opacity="0"/></radialGradient></defs><ellipse cx="144" cy="130" rx="104" ry="17" fill="url(#shadow'+brand+')"/><g opacity="'+progress+'">';
+ for(const [z,alpha] of [[-14,.55],[-7,.55],[0,1],[7,.55],[14,1]]){
+  const p=(x,y)=>point(x,y,z).map(v=>v.toFixed(2)).join(' ');
+  const circ=(x,y,r,c)=>{let path='M'; for(let i=0;i<32;i++)path+=p(x+r*Math.cos(i*Math.PI/16),y+r*Math.sin(i*Math.PI/16))+' ';return '<path d="'+path+'Z" fill="'+c+'"/>'};
+  s+='<g opacity="'+alpha+'"><path stroke="#ff6250" stroke-opacity=".4" stroke-width="2" fill="#3b2823" d="M'+p(4,6)+' L'+p(36,6)+' Q'+p(38,6)+' '+p(38,8)+' L'+p(38,20)+' Q'+p(38,22)+' '+p(36,22)+' L'+p(4,22)+' Q'+p(2,22)+' '+p(2,20)+' L'+p(2,8)+' Q'+p(2,6)+' '+p(4,6)+'Z"/>';
+  s+='<path fill="#ff6250" d="M'+[p(38,10),p(50,10),p(58,17),p(58,22),p(38,22)].join(' ')+'Z"/><path fill="#26221e" d="M'+p(45,12)+' L'+p(49,12)+' Q'+p(50,12)+' '+p(50,13)+' L'+p(50,15)+' Q'+p(50,16)+' '+p(49,16)+' L'+p(45,16)+' Q'+p(44,16)+' '+p(44,15)+' L'+p(44,13)+' Q'+p(44,12)+' '+p(45,12)+'Z"/>';
+  for(const x of [14,48])s+=circ(x,24,4,'#efece6')+circ(x,24,1.5,'#26221e');
+  if(brand&&z===14){
+   let a=point(15.65,9.65,z),b=point(24.35,9.65,z),c=point(15.65,18.35,z);
+   s+='<path fill="#ed0000" d="'+$('#mark').getAttribute('d')+'" transform="matrix('+[(b[0]-a[0])/28,(b[1]-a[1])/28,(c[0]-a[0])/28,(c[1]-a[1])/28,...a].join(' ')+')"/>'
+  }
+  s+='</g>'
+ }
+ svg.innerHTML=s+'</g>';
+}
+function show(frame,dy=0){
+ index=Math.max(0,Math.min(frame,50));slider.value=index;
+ const value=index/50, ms=durations[mode]*value;
+ screens.forEach((s,i)=>draw(s,i,mode===0?ease(value):1,mode===2?0:ms/4000,mode===2?value*2-1:0,dy));
+ $('#now').textContent=mode===2?Math.round(-22+(value*2-1)*25)+'°':Math.round(ms)+' мс';
+ $('#prev').disabled=index===0;$('#next').disabled=index===50;
+}
+function stop(){cancelAnimationFrame(request);request=0;button.textContent='Повторить'}
+function select(i){stop();mode=i;modes.forEach((m,j)=>m.setAttribute('aria-pressed',j===i));show(i===0?50:i===1?0:25);$('#note').textContent=['Двигай ползунок, чтобы сравнить въезд. За 800 мс машина смещается на 30 пикселей и разворачивается на 35°. Повтор замедлен в три раза.','За четыре секунды кузов проходит полный цикл движения вверх и вниз. Амплитуда составляет шесть пикселей.','Наведи курсор на любую машину или проведи пальцем по рисунку. Обе машины повернутся под одним углом.'][i]}
+modes.forEach((m,i)=>m.onclick=()=>select(i));
+button.onclick=()=>{if(request){stop();return}stamp=performance.now();button.textContent='Пауза';function run(t){let f=50*(t-stamp)/durations[mode]/(mode===0?3:1);show(f);if(f<50)request=requestAnimationFrame(run);else stop()}request=requestAnimationFrame(run)};
+slider.oninput=()=>{stop();show(+slider.value)};
+$('#prev').onclick=()=>{stop();show(Math.ceil(index)-1)};$('#next').onclick=()=>{stop();show(Math.floor(index)+1)};
+screens.forEach(s=>{s.onpointermove=e=>{if(mode===2){stop();const r=s.getBoundingClientRect();show(50*(e.clientX-r.left)/r.width,2*(e.clientY-r.top)/r.height-1)}};s.onpointerleave=()=>{if(mode===2&&!request)show(25)}});
+select(0);
+</script></body></html>
